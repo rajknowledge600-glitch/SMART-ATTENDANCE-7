@@ -1,0 +1,257 @@
+{
+  "records": [
+    {
+      "date": "2026-12-01",
+      "status": "present",
+      "inTime": "08:00:00",
+      "outTime": "18:39:00",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-02",
+      "status": "present",
+      "inTime": "08:00:00",
+      "outTime": "19:00:00",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-03",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-04",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-05",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-06",
+      "status": "week_off",
+      "inTime": "",
+      "outTime": "",
+      "note": "Sun Off",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-07",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-08",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-09",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-10",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-11",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-12",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-13",
+      "status": "week_off",
+      "inTime": "",
+      "outTime": "",
+      "note": "Sun Off",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-14",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-15",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-16",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-17",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-18",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-19",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-20",
+      "status": "week_off",
+      "inTime": "",
+      "outTime": "",
+      "note": "Sun Off",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-21",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-22",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-23",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-24",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-25",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-26",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-27",
+      "status": "week_off",
+      "inTime": "",
+      "outTime": "",
+      "note": "Sun Off",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-28",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-29",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-30",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    },
+    {
+      "date": "2026-12-31",
+      "status": "present",
+      "inTime": "",
+      "outTime": "",
+      "note": "",
+      "photo": ""
+    }
+  ],
+  "settings": {
+    "autoCheckInOnOpen": true,
+    "weekOffDay": 0
+  },
+  "exportedAt": "2026-12-02T14:54:56.822Z"
+}
