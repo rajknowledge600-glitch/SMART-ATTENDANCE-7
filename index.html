@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Attendance Tracker — 100% Offline</title>
-    <meta name="theme-color" content="#059669" />
+  <meta name="theme-color" content="#059669" />
   <link rel="manifest" href="manifest.json" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -242,7 +242,7 @@
         <div class="brand-badge">AT</div>
         <div>
           <h1 class="brand-title">Smart Attendance (100% Offline)</h1>
-          <p class="brand-sub">In / Out / Leave • Smart Leave Lock • Offline Excel &amp; HTML Backup</p>
+          <p class="brand-sub">In / Out / Leave • Smart Leave Lock • Offline Excel &amp; Drive Auto-Sync</p>
         </div>
       </div>
 
@@ -402,6 +402,7 @@
         <span>भविष्य में मर्ज करने के लिए <strong>Save HTML + Data</strong> या <strong>JSON Backup</strong> सेव रखें।</span>
       </div>
       <div style="display:flex;gap:6px;">
+        <button id="btn-sync-drive" type="button" class="btn btn-soft">Sync Drive Now</button>
         <button id="btn-export-json" type="button" class="btn btn-soft">Download JSON Backup</button>
       </div>
     </section>
@@ -509,8 +510,46 @@
     (function () {
       'use strict';
 
+      // ⚠️ यहाँ अपना Google Apps Script से Deploy किया हुआ Web App URL डालें
+      // (यह https://script.google.com/macros/s/.../exec जैसा होना चाहिए, /edit वाला लिंक नहीं)
+      var DRIVE_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzUpxAczaRxgAsZ5vKfK1HesSOYwyTdSJyaqfrIA0iEVR97UvrvAqLvlAFLHvtvw7LVXQ/exec';
+
       var STORAGE_KEY = 'smart_attendance_records_v1';
       var SETTINGS_KEY = 'smart_attendance_settings_v1';
+      var syncTimer = null;
+
+      function syncToDrive(immediate) {
+        if (!DRIVE_WEB_APP_URL || DRIVE_WEB_APP_URL.indexOf('https://script.google.com/macros/s/') !== 0) {
+          return;
+        }
+        if (syncTimer) clearTimeout(syncTimer);
+        var runSync = function () {
+          if (!navigator.onLine) return;
+          fetch(DRIVE_WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              records: records,
+              settings: settings,
+              syncedAt: new Date().toISOString()
+            })
+          })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && data.status === 'success') {
+              showToast('Drive में HTML + Data अपडेट हो गया ✓');
+            }
+          })
+          .catch(function (err) {
+            console.warn('Drive sync failed:', err);
+          });
+        };
+        if (immediate) {
+          runSync();
+        } else {
+          syncTimer = setTimeout(runSync, 1500);
+        }
+      }
 
       function normalizeStatus(s, hasIn) {
         if (!s) return hasIn ? 'present' : 'present';
@@ -561,6 +600,7 @@
       function saveRecords() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
         updateStorageMeter();
+        syncToDrive(false);
       }
 
       function loadSettings() {
@@ -622,6 +662,7 @@
         btnFillMonth: document.getElementById('btn-fill-month'),
         btnSaveApp: document.getElementById('btn-save-app'),
         btnOpenImport: document.getElementById('btn-open-import'),
+        btnSyncDrive: document.getElementById('btn-sync-drive'),
         btnExportJson: document.getElementById('btn-export-json'),
         storageText: document.getElementById('storage-text'),
         storageFill: document.getElementById('storage-fill'),
@@ -732,7 +773,7 @@
       function doCheckIn(photoData, forceOverwrite) {
         var rec = ensureTodayRecord();
         if (isNonWorkingStatus(rec.status) && !forceOverwrite) {
-          return; // Smart Leave Lock: do not overwrite Leave/Holiday/WeekOff on auto-open
+          return;
         }
         if (rec.inTime && !forceOverwrite) {
           showToast('Today already checked in at ' + formatTime12(rec.inTime));
@@ -925,7 +966,7 @@
           });
           tdStatus.appendChild(selStatus);
 
-          // In & Out Time (or LEAVE/OFF/HOLIDAY pill)
+          // In & Out Time
           var tdIn = document.createElement('td');
           var tdOut = document.createElement('td');
           var tdDur = document.createElement('td');
@@ -1025,7 +1066,7 @@
         updateStorageMeter();
       }
 
-      // Camera helpers (with stronger compression)
+      // Camera helpers
       function stopCamera() {
         if (activeStream) {
           activeStream.getTracks().forEach(function (t) { t.stop(); });
@@ -1554,6 +1595,7 @@
       el.toggleAutoOpen.addEventListener('change', function (e) {
         settings.autoCheckInOnOpen = !!e.target.checked;
         saveSettings();
+        syncToDrive(false);
         showToast(settings.autoCheckInOnOpen ? 'Auto Check-In on Open enabled' : 'Auto Check-In on Open disabled');
       });
 
@@ -1561,6 +1603,7 @@
       el.selectWeekOffDay.addEventListener('change', function (e) {
         settings.weekOffDay = parseInt(e.target.value, 10);
         saveSettings();
+        syncToDrive(false);
         showToast('Weekly Off preference saved');
       });
 
@@ -1696,6 +1739,14 @@
         showToast('Full Year Excel (.xlsx) downloaded');
       });
 
+      el.btnSyncDrive.addEventListener('click', function () {
+        if (!DRIVE_WEB_APP_URL || DRIVE_WEB_APP_URL.indexOf('https://script.google.com/macros/s/') !== 0) {
+          showToast('पहले HTML में अपना Web App (/exec) URL डालें');
+          return;
+        }
+        syncToDrive(true);
+      });
+
       el.btnExportJson.addEventListener('click', function () {
         var payload = JSON.stringify({ records: records, settings: settings, exportedAt: new Date().toISOString() }, null, 2);
         var blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
@@ -1711,6 +1762,7 @@
       });
 
       el.btnSaveApp.addEventListener('click', function () {
+        syncToDrive(true);
         var payload = JSON.stringify({ records: records, settings: settings });
         var docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         docHtml = docHtml.replace(
@@ -1832,8 +1884,8 @@
 
       renderAll();
     })();
-    </script>
-    <script>
+  </script>
+  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js');
