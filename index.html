@@ -1,12 +1,11 @@
-
+```html
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smart Attendance Tracker — 100% Offline</title>
-  <meta name="theme-color" content="#059669" />
-  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#059669">
+  <link rel="manifest" href="manifest.json">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -180,6 +179,11 @@
     th { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-weight: 600; white-space: nowrap; }
     td { padding: 8px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
     tr:hover td { background: #f8fafc; }
+    #history-tbody tr { scroll-margin-top: 84px; }
+    #history-tbody tr.row-last-edited td { background: #ecfdf5 !important; }
+    #history-tbody tr.row-last-edited td:first-child { box-shadow: inset 4px 0 0 #059669; }
+    .btn-last-edit { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; padding: 4px 9px; font-size: 11px; }
+    .btn-last-edit:hover { background: #d1fae5; }
     .photo-thumb { width: 24px; height: 24px; border-radius: 9999px; object-fit: cover; border: 1px solid #cbd5e1; flex-shrink: 0; }
     .meta-cell { display: flex; align-items: center; gap: 6px; }
 
@@ -262,8 +266,8 @@
     <section class="card space-y-4">
       <div class="clock-row">
         <div>
-          <div id="live-date" class="live-date"></div>
-          <div id="live-clock" class="live-clock tabular-nums">--:--:--</div>
+          <div id="live-date" class="live-date">Thursday, 24 Dec 2026</div>
+          <div id="live-clock" class="live-clock tabular-nums">06:38:14 pm</div>
         </div>
         <div id="today-badge" class="badge badge-in">Checked In</div>
       </div>
@@ -271,7 +275,7 @@
       <div class="grid-3">
         <div id="box-in" class="metric-box">
           <div class="metric-label">Check-In (आने का समय)</div>
-          <div id="today-in" class="metric-val tabular-nums">--:--</div>
+          <div id="today-in" class="metric-val tabular-nums">09:35 AM</div>
         </div>
         <div id="box-out" class="metric-box">
           <div class="metric-label">Check-Out (जाने का समय)</div>
@@ -279,7 +283,7 @@
         </div>
         <div id="box-dur" class="metric-box metric-box-green">
           <div class="metric-label metric-label-green">Total Hours</div>
-          <div id="today-dur" class="metric-val metric-val-green tabular-nums">--</div>
+          <div id="today-dur" class="metric-val metric-val-green tabular-nums">Active</div>
         </div>
       </div>
 
@@ -298,7 +302,7 @@
 
       <div class="divider-row">
         <label class="check-label">
-          <input id="toggle-auto-open" type="checkbox" />
+          <input id="toggle-auto-open" type="checkbox">
           <span>Auto Check-In on Open (Smart Leave Lock के साथ)</span>
         </label>
 
@@ -306,7 +310,7 @@
       </div>
 
       <div class="note-row">
-        <input id="input-today-note" type="text" class="input-text" placeholder="Optional note for today (e.g. Site Visit / Office / Leave Reason)..." />
+        <input id="input-today-note" type="text" class="input-text" placeholder="Optional note for today (e.g. Site Visit / Office / Leave Reason)...">
         <button id="btn-save-note" type="button" class="btn btn-soft">Save Note</button>
       </div>
     </section>
@@ -318,7 +322,7 @@
         <button id="btn-close-cam" type="button" class="btn btn-soft">Close</button>
       </div>
       <div class="cam-box">
-        <video id="cam-video" autoplay playsinline muted></video>
+        <video id="cam-video" autoplay="" playsinline="" muted=""></video>
         <div id="cam-error" class="cam-err hidden"></div>
       </div>
       <div class="grid-2">
@@ -331,11 +335,11 @@
     <section class="grid-stats">
       <div class="stat-card">
         <div class="stat-title">Present Days</div>
-        <div id="stat-present" class="stat-num tabular-nums" style="color:#047857;">0</div>
+        <div id="stat-present" class="stat-num tabular-nums" style="color:#047857;">19</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Leaves</div>
-        <div id="stat-leaves" class="stat-num tabular-nums" style="color:#d97706;">0</div>
+        <div id="stat-leaves" class="stat-num tabular-nums" style="color:#d97706;">2</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Half Days</div>
@@ -343,15 +347,15 @@
       </div>
       <div class="stat-card">
         <div class="stat-title">Completed Shifts</div>
-        <div id="stat-completed" class="stat-num tabular-nums">0</div>
+        <div id="stat-completed" class="stat-num tabular-nums">18</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Total Hours</div>
-        <div id="stat-hours" class="stat-num tabular-nums" style="color:#4338ca;">0h 0m</div>
+        <div id="stat-hours" class="stat-num tabular-nums" style="color:#4338ca;">175h 36m</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Avg. Hours/Day</div>
-        <div id="stat-avg" class="stat-num tabular-nums" style="color:#334155;">0h 0m</div>
+        <div id="stat-avg" class="stat-num tabular-nums" style="color:#334155;">9h 45m</div>
       </div>
     </section>
 
@@ -363,12 +367,13 @@
           <p class="reg-sub">Status बदलकर Leave / Half Day / Week Off चुनें, या Date/Time/Note सीधे एडिट करें</p>
         </div>
         <div class="reg-controls">
-          <input id="filter-month" type="month" class="input-sm" />
+          <input id="filter-month" type="month" class="input-sm">
           <select id="select-weekoff-day" class="input-sm" title="Weekly Off Day">
             <option value="0">Week Off: Sun</option>
             <option value="6">Week Off: Sat</option>
             <option value="-1">No Auto Off</option>
           </select>
+          <button id="btn-jump-last-edited" type="button" class="btn btn-last-edit hidden" title="Last edited date पर जाएँ">Last Edit: --</button>
           <button id="btn-add-entry" type="button" class="btn btn-add">+ Add Row</button>
           <button id="btn-fill-month" type="button" class="btn btn-soft">Full Month</button>
           <button id="btn-clear-month" type="button" class="btn-link-danger">Clear All</button>
@@ -388,7 +393,7 @@
               <th style="text-align:right;">Action</th>
             </tr>
           </thead>
-          <tbody id="history-tbody"></tbody>
+          <tbody id="history-tbody"><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">—</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">—</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">—</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">—</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap; color: rgb(148, 163, 184);">0h 0m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">—</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">—</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">—</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 29m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 30m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">8h 50m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap; color: rgb(148, 163, 184);">0h 0m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">9h 59m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">9h 4m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">9h 29m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 22m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">8h 25m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 30m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap; color: rgb(148, 163, 184);">0h 0m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 26m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><span class="status-pill pill-leave">LEAVE</span></td><td><span class="status-pill pill-leave">LEAVE</span></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap; color: rgb(148, 163, 184);">0h 0m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">5h 35m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 38m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 6m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><span class="status-pill pill-leave">LEAVE</span></td><td><span class="status-pill pill-leave">LEAVE</span></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap; color: rgb(148, 163, 184);">0h 0m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td><span class="status-pill pill-off">WEEK OFF</span></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap; color: rgb(148, 163, 184);">0h 0m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 27m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">9h 36m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">9h 30m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">11h 0m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr><tr><td><input type="date" class="input-sm" style="font-weight: 600;"></td><td><select class="input-sm"><option value="present">Present</option><option value="leave">Leave</option><option value="half_day">Half Day</option><option value="week_off">Week Off</option><option value="holiday">Holiday</option></select></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(4, 120, 87);"></td><td><input type="time" class="input-sm tabular-nums" style="color: rgb(190, 18, 60);"></td><td class="tabular-nums" style="font-weight: 700; white-space: nowrap;">10h 40m</td><td><div class="meta-cell"><input type="text" placeholder="Note..." class="input-sm" style="width: 110px;"></div></td><td style="text-align: right;"><button type="button" class="btn-link-danger">Delete</button></td></tr></tbody>
         </table>
       </div>
     </section>
@@ -396,9 +401,9 @@
     <!-- Storage & Backup Bar -->
     <section class="storage-card">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span><strong>Storage Used:</strong> <span id="storage-text" class="tabular-nums">0 KB</span></span>
+        <span><strong>Storage Used:</strong> <span id="storage-text" class="tabular-nums">3.0 KB / ~4.5 MB</span></span>
         <div class="storage-bar-bg">
-          <div id="storage-fill" class="storage-bar-fill" style="width:2%;"></div>
+          <div id="storage-fill" class="storage-bar-fill" style="width: 2%; background: rgb(5, 150, 105);"></div>
         </div>
         <span>भविष्य में मर्ज करने के लिए <strong>Save HTML + Data</strong> या <strong>JSON Backup</strong> सेव रखें।</span>
       </div>
@@ -416,24 +421,24 @@
       <h3 class="modal-title">Upload &amp; Import Attendance Data</h3>
       <p class="modal-sub">पुरानी सेव की हुई <strong>.html</strong> ऐप फाइल, <strong>.json</strong> बैकअप, या <strong>.xlsx / .csv</strong> शीट अपलोड करें।</p>
 
-      <input id="import-file-input" type="file" accept=".json,.html,.htm,.xlsx,.csv" class="input-text" />
+      <input id="import-file-input" type="file" accept=".json,.html,.htm,.xlsx,.csv" class="input-text">
 
       <div id="import-preview" class="preview-box hidden" style="margin-top:12px;"></div>
 
       <div class="radio-group">
         <label class="radio-card">
-          <input type="radio" name="import-mode" value="merge" checked style="margin-top:2px;accent-color:#059669;" />
+          <input type="radio" name="import-mode" value="merge" checked="" style="margin-top:2px;accent-color:#059669;">
           <div>
             <strong>Merge with Existing Data (मौजूदा डाटा में मर्ज करें)</strong>
             <div style="color:#64748b;">पुराना डाटा सुरक्षित रहेगा और नई तारीखें जुड़ जाएंगी।</div>
           </div>
         </label>
         <label id="merge-overwrite-wrap" class="check-label" style="padding-left:8px;font-size:12px;">
-          <input id="chk-import-overwrite" type="checkbox" />
+          <input id="chk-import-overwrite" type="checkbox">
           <span>यदि एक ही तारीख दोनों जगह हो, तो अपलोड वाली फाइल से अपडेट करें</span>
         </label>
         <label class="radio-card">
-          <input type="radio" name="import-mode" value="replace" style="margin-top:2px;accent-color:#e11d48;" />
+          <input type="radio" name="import-mode" value="replace" style="margin-top:2px;accent-color:#e11d48;">
           <div>
             <strong>Replace All Data (पूरा डाटा बदलें)</strong>
             <div style="color:#64748b;">मौजूदा सभी रिकॉर्ड हटकर सिर्फ अपलोड किया गया डाटा दिखेगा।</div>
@@ -443,7 +448,7 @@
 
       <div class="modal-footer">
         <button id="btn-cancel-import" type="button" class="btn btn-soft">Cancel</button>
-        <button id="btn-confirm-import" type="button" class="btn btn-add" disabled style="opacity:0.5;">Confirm Import</button>
+        <button id="btn-confirm-import" type="button" class="btn btn-add" disabled="" style="opacity:0.5;">Confirm Import</button>
       </div>
     </div>
   </div>
@@ -467,35 +472,35 @@
       <p class="modal-sub">चुनें कि आज आप किस प्रकार की छुट्टी या स्टेटस संचित करना चाहते हैं:</p>
       <div class="radio-group">
         <label class="radio-card">
-          <input type="radio" name="leave-type" value="leave" checked style="margin-top:2px;accent-color:#d97706;" />
+          <input type="radio" name="leave-type" value="leave" checked="" style="margin-top:2px;accent-color:#d97706;">
           <div>
             <strong>Leave (छुट्टी)</strong>
             <div style="color:#64748b;">In/Out समय की जगह LEAVE दिखेगा और Auto Check-In लॉक रहेगा।</div>
           </div>
         </label>
         <label class="radio-card">
-          <input type="radio" name="leave-type" value="half_day" style="margin-top:2px;accent-color:#0284c7;" />
+          <input type="radio" name="leave-type" value="half_day" style="margin-top:2px;accent-color:#0284c7;">
           <div>
             <strong>Half Day (आधा दिन)</strong>
             <div style="color:#64748b;">Half Day के रूप में मार्क होगा (आप चाहें तो In/Out समय रख सकते हैं)।</div>
           </div>
         </label>
         <label class="radio-card">
-          <input type="radio" name="leave-type" value="holiday" style="margin-top:2px;accent-color:#0369a1;" />
+          <input type="radio" name="leave-type" value="holiday" style="margin-top:2px;accent-color:#0369a1;">
           <div>
             <strong>Holiday (सरकारी / ऑफिस अवकाश)</strong>
             <div style="color:#64748b;">In/Out समय की जगह HOLIDAY दिखेगा और Auto Check-In लॉक रहेगा।</div>
           </div>
         </label>
         <label class="radio-card">
-          <input type="radio" name="leave-type" value="week_off" style="margin-top:2px;accent-color:#7e22ce;" />
+          <input type="radio" name="leave-type" value="week_off" style="margin-top:2px;accent-color:#7e22ce;">
           <div>
             <strong>Week Off (साप्ताहिक अवकाश)</strong>
             <div style="color:#64748b;">In/Out समय की जगह WEEK OFF दिखेगा।</div>
           </div>
         </label>
       </div>
-      <input id="leave-reason-input" type="text" class="input-text" placeholder="Optional reason / note (जैसे: Personal Leave, Fever, Festival)..." />
+      <input id="leave-reason-input" type="text" class="input-text" placeholder="Optional reason / note (जैसे: Personal Leave, Fever, Festival)...">
       <div class="modal-footer">
         <button id="btn-cancel-leave" type="button" class="btn btn-soft">Cancel</button>
         <button id="btn-confirm-leave" type="button" class="btn" style="background:#d97706;color:#fff;">Save Status</button>
@@ -503,9 +508,9 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden">File HTML &amp; data.json Saved in Drive - Auto Saved ✓</div>
 
-  <script id="embedded-attendance-data" type="application/json">null</script>
+  <script id="embedded-attendance-data" type="application/json">{"records":[{"date":"2026-12-02","status":"present","inTime":"08:00:00","outTime":"19:00:00","note":"","photo":""},{"date":"2026-12-01","status":"present","inTime":"08:00:00","outTime":"18:40:00","note":"","photo":""},{"date":"2026-12-03","status":"present","inTime":"08:35:00","outTime":"18:05:26","note":"","photo":""},{"date":"2026-12-04","status":"present","inTime":"09:34:00","outTime":"19:10:04","note":"","photo":""},{"date":"2026-12-05","status":"present","inTime":"09:05:00","outTime":"19:32:44","note":"","photo":""},{"date":"2026-12-06","status":"week_off","inTime":"","outTime":"","note":"Sun Off","photo":""},{"date":"2026-12-07","status":"leave","inTime":"","outTime":"","note":"","photo":""},{"date":"2026-12-08","status":"present","inTime":"09:30:00","outTime":"19:36:27","note":"","photo":""},{"date":"2026-12-09","status":"present","inTime":"09:00:00","outTime":"19:38:07","note":"","photo":""},{"date":"2026-12-10","status":"present","inTime":"14:00:00","outTime":"19:35:16","note":"","photo":""},{"date":"2026-12-11","status":"leave","inTime":"","outTime":"","note":"","photo":""},{"date":"2026-12-12","status":"present","inTime":"09:05:00","outTime":"19:31:00","note":"","photo":""},{"date":"2026-12-13","status":"week_off","inTime":"","outTime":"","note":"Sun Off","photo":""},{"date":"2026-12-14","status":"present","inTime":"09:05:00","outTime":"19:35:00","note":"","photo":""},{"date":"2026-12-15","status":"present","inTime":"09:35:00","outTime":"18:00:00","note":"","photo":""},{"date":"2026-12-16","status":"present","inTime":"09:10:00","outTime":"19:32:00","note":"","photo":""},{"date":"2026-12-17","status":"present","inTime":"09:01:00","outTime":"18:30:00","note":"","photo":""},{"date":"2026-12-18","status":"present","inTime":"09:01:00","outTime":"18:05:10","note":"","photo":""},{"date":"2026-12-19","status":"present","inTime":"09:35:00","outTime":"19:34:10","note":"","photo":""},{"date":"2026-12-20","status":"week_off","inTime":"","outTime":"","note":"Sun Off","photo":""},{"date":"2026-12-21","status":"present","inTime":"10:10:00","outTime":"19:00:00","note":"","photo":""},{"date":"2026-12-22","status":"present","inTime":"09:05:00","outTime":"19:35:00","note":"","photo":""},{"date":"2026-12-23","status":"present","inTime":"09:05:00","outTime":"19:34:00","note":"","photo":""},{"date":"2026-12-24","status":"present","inTime":"09:35:00","outTime":"","note":"","photo":""},{"date":"2026-12-25","status":"present","inTime":"","outTime":"","note":"","photo":""},{"date":"2026-12-26","status":"present","inTime":"","outTime":"","note":"","photo":""},{"date":"2026-12-27","status":"week_off","inTime":"","outTime":"","note":"Sun Off","photo":""},{"date":"2026-12-28","status":"present","inTime":"","outTime":"","note":"","photo":""},{"date":"2026-12-29","status":"present","inTime":"","outTime":"","note":"","photo":""},{"date":"2026-12-30","status":"present","inTime":"","outTime":"","note":"","photo":""},{"date":"2026-12-31","status":"present","inTime":"","outTime":"","note":"","photo":""}],"settings":{"autoCheckInOnOpen":true,"weekOffDay":0}}</script>
 
   <script>
     (function () {
@@ -629,7 +634,7 @@
       }
 
       function loadSettings() {
-        var def = { autoCheckInOnOpen: true, weekOffDay: 0 };
+        var def = { autoCheckInOnOpen: true, weekOffDay: 0, lastEditedDate: '' };
         try {
           var raw = localStorage.getItem(SETTINGS_KEY);
           if (raw) return Object.assign({}, def, JSON.parse(raw));
@@ -645,6 +650,60 @@
 
       var records = loadRecords();
       var settings = loadSettings();
+
+      function isValidISODate(d) {
+        return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+      }
+
+      function updateLastEditedButton() {
+        if (!el.btnJumpLastEdited) return;
+        if (isValidISODate(settings.lastEditedDate)) {
+          el.btnJumpLastEdited.textContent = 'Last Edit: ' + formatDisplayDate(settings.lastEditedDate);
+          el.btnJumpLastEdited.classList.remove('hidden');
+        } else {
+          el.btnJumpLastEdited.classList.add('hidden');
+        }
+      }
+
+      function highlightLastEditedRowInPlace(dateStr) {
+        if (!el.historyTbody) return;
+        var prev = el.historyTbody.querySelectorAll('tr.row-last-edited');
+        for (var i = 0; i < prev.length; i++) prev[i].classList.remove('row-last-edited');
+        if (!isValidISODate(dateStr)) return;
+        var target = el.historyTbody.querySelector('tr[data-date="' + dateStr + '"]');
+        if (target) target.classList.add('row-last-edited');
+      }
+
+      function markLastEdited(dateStr, skipButtonSync) {
+        if (!isValidISODate(dateStr)) return;
+        settings.lastEditedDate = dateStr;
+        saveSettings();
+        if (!skipButtonSync) updateLastEditedButton();
+      }
+
+      function scrollToLastEditedDate(instant, focusField) {
+        var targetDate = settings.lastEditedDate;
+        if (!isValidISODate(targetDate)) return;
+        var targetMonth = targetDate.slice(0, 7);
+        if (el.filterMonth.value !== targetMonth) {
+          el.filterMonth.value = targetMonth;
+          renderHistory();
+        }
+        var row = el.historyTbody.querySelector('tr[data-date="' + targetDate + '"]');
+        if (!row) return;
+        highlightLastEditedRowInPlace(targetDate);
+        try {
+          row.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'center' });
+        } catch (e) {
+          row.scrollIntoView(true);
+        }
+        if (focusField) {
+          var focusEl = row.querySelector('[data-field="' + focusField + '"]');
+          if (focusEl && typeof focusEl.focus === 'function') {
+            try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); }
+          }
+        }
+      }
       var activeStream = null;
       var pendingImportData = null;
 
@@ -683,6 +742,7 @@
         historyTbody: document.getElementById('history-tbody'),
         btnExportMonthXlsx: document.getElementById('btn-export-month-xlsx'),
         btnExportYearXlsx: document.getElementById('btn-export-year-xlsx'),
+        btnJumpLastEdited: document.getElementById('btn-jump-last-edited'),
         btnAddEntry: document.getElementById('btn-add-entry'),
         btnFillMonth: document.getElementById('btn-fill-month'),
         btnSaveApp: document.getElementById('btn-save-app'),
@@ -809,8 +869,10 @@
         }
         rec.inTime = nowTime24();
         if (photoData) rec.photo = photoData;
+        if (forceOverwrite) markLastEdited(rec.date);
         saveRecords();
         renderAll();
+        if (forceOverwrite) scrollToLastEditedDate(false);
         showToast('Check-In recorded: ' + formatTime12(rec.inTime));
       }
 
@@ -822,8 +884,10 @@
         if (!rec.inTime) rec.inTime = nowTime24();
         rec.outTime = nowTime24();
         if (photoData) rec.photo = photoData;
+        markLastEdited(rec.date);
         saveRecords();
         renderAll();
+        scrollToLastEditedDate(false);
         showToast('Check-Out recorded: ' + formatTime12(rec.outTime));
       }
 
@@ -835,8 +899,10 @@
           rec.outTime = '';
         }
         if (reason) rec.note = reason;
+        markLastEdited(rec.date);
         saveRecords();
         renderAll();
+        scrollToLastEditedDate(false);
         showToast('Today marked as ' + statusDisplayLabel(newStatus));
       }
 
@@ -946,6 +1012,10 @@
 
         filtered.forEach(function (rec) {
           var tr = document.createElement('tr');
+          if (rec.date) tr.setAttribute('data-date', rec.date);
+          if (isValidISODate(settings.lastEditedDate) && rec.date === settings.lastEditedDate) {
+            tr.classList.add('row-last-edited');
+          }
 
           // Date
           var tdDate = document.createElement('td');
@@ -954,10 +1024,13 @@
           inDate.value = rec.date || '';
           inDate.className = 'input-sm';
           inDate.style.fontWeight = '600';
+          inDate.setAttribute('data-field', 'date');
           inDate.addEventListener('change', function (e) {
             rec.date = e.target.value;
+            markLastEdited(rec.date);
             saveRecords();
             renderAll();
+            scrollToLastEditedDate(true, 'date');
             showToast('Date updated');
           });
           tdDate.appendChild(inDate);
@@ -979,14 +1052,17 @@
             if ((rec.status || 'present') === opt.val) o.selected = true;
             selStatus.appendChild(o);
           });
+          selStatus.setAttribute('data-field', 'status');
           selStatus.addEventListener('change', function (e) {
             rec.status = e.target.value;
             if (isNonWorkingStatus(rec.status)) {
               rec.inTime = '';
               rec.outTime = '';
             }
+            markLastEdited(rec.date);
             saveRecords();
             renderAll();
+            scrollToLastEditedDate(true, 'status');
             showToast('Status set to ' + statusDisplayLabel(rec.status));
           });
           tdStatus.appendChild(selStatus);
@@ -1012,10 +1088,13 @@
             inTimeEl.value = (rec.inTime || '').slice(0, 5);
             inTimeEl.className = 'input-sm tabular-nums';
             inTimeEl.style.color = '#047857';
+            inTimeEl.setAttribute('data-field', 'inTime');
             inTimeEl.addEventListener('change', function (e) {
               rec.inTime = e.target.value ? e.target.value + ':00' : '';
+              markLastEdited(rec.date);
               saveRecords();
               renderAll();
+              scrollToLastEditedDate(true, 'inTime');
             });
             tdIn.appendChild(inTimeEl);
 
@@ -1024,10 +1103,13 @@
             outTimeEl.value = (rec.outTime || '').slice(0, 5);
             outTimeEl.className = 'input-sm tabular-nums';
             outTimeEl.style.color = '#be123c';
+            outTimeEl.setAttribute('data-field', 'outTime');
             outTimeEl.addEventListener('change', function (e) {
               rec.outTime = e.target.value ? e.target.value + ':00' : '';
+              markLastEdited(rec.date);
               saveRecords();
               renderAll();
+              scrollToLastEditedDate(true, 'outTime');
             });
             tdOut.appendChild(outTimeEl);
 
@@ -1051,8 +1133,11 @@
           noteIn.placeholder = 'Note...';
           noteIn.className = 'input-sm';
           noteIn.style.width = '110px';
+          noteIn.setAttribute('data-field', 'note');
           noteIn.addEventListener('input', function (e) {
             rec.note = e.target.value;
+            markLastEdited(rec.date);
+            highlightLastEditedRowInPlace(rec.date);
             saveRecords();
           });
           metaWrap.appendChild(noteIn);
@@ -1089,6 +1174,7 @@
         renderTodayCard();
         renderHistory();
         updateStorageMeter();
+        updateLastEditedButton();
       }
 
       // Camera helpers
@@ -1635,8 +1721,10 @@
       el.btnSaveNote.addEventListener('click', function () {
         var rec = ensureTodayRecord();
         rec.note = el.inputNote.value.trim();
+        markLastEdited(rec.date);
         saveRecords();
         renderAll();
+        scrollToLastEditedDate(false);
         showToast('Note saved');
       });
 
@@ -1662,11 +1750,18 @@
 
       el.filterMonth.addEventListener('change', renderHistory);
 
+      el.btnJumpLastEdited.addEventListener('click', function () {
+        scrollToLastEditedDate(false);
+      });
+
       el.btnAddEntry.addEventListener('click', function () {
         var ym = el.filterMonth.value || todayISO().slice(0, 7);
-        records.unshift({ date: ym + '-01', status: 'present', inTime: '09:30:00', outTime: '18:30:00', note: '', photo: '' });
+        var newDate = ym + '-01';
+        records.unshift({ date: newDate, status: 'present', inTime: '09:30:00', outTime: '18:30:00', note: '', photo: '' });
+        markLastEdited(newDate);
         saveRecords();
         renderAll();
+        scrollToLastEditedDate(false, 'date');
         showToast('New row added — edit Date, Status & Time');
       });
 
@@ -1896,7 +1991,10 @@
       });
 
       // Init
-      el.filterMonth.value = todayISO().slice(0, 7);
+      var initialMonth = isValidISODate(settings.lastEditedDate)
+        ? settings.lastEditedDate.slice(0, 7)
+        : todayISO().slice(0, 7);
+      el.filterMonth.value = initialMonth;
       updateClock();
       setInterval(updateClock, 1000);
 
@@ -1908,6 +2006,11 @@
       }
 
       renderAll();
+      if (isValidISODate(settings.lastEditedDate)) {
+        setTimeout(function () {
+          scrollToLastEditedDate(true);
+        }, 60);
+      }
     })();
   </script>
   <script>
@@ -1917,5 +2020,7 @@
       });
     }
   </script>
-</body>
-</html>
+
+
+</body></html>
+```
