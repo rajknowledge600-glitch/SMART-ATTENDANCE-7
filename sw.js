@@ -1,5 +1,5 @@
 ```javascript
-const CACHE_NAME = 'smart-attendance-v4';
+const CACHE_NAME = 'smart-attendance-v5';
 const ASSETS = [
   './',
   './index.html',
