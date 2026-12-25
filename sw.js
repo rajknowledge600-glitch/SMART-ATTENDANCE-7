@@ -1,8 +1,11 @@
-const CACHE_NAME = 'smart-attendance-v3';
+```javascript
+const CACHE_NAME = 'smart-attendance-v4';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,3 +43,4 @@ self.addEventListener('fetch', (event) => {
       .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
   );
 });
+```
