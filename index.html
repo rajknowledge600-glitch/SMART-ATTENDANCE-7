@@ -700,6 +700,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
+              mode: 'append_only',
               html: docHtml,
               json: payload
             })
@@ -787,17 +788,49 @@
         });
       }
 
+      function safeMergeRecords(baseList, incomingList) {
+        var map = {};
+        var order = [];
+
+        function addOrMerge(item) {
+          var rec = normalizeRecord(item);
+          if (!rec || !rec.date) return;
+          if (!map[rec.date]) {
+            map[rec.date] = rec;
+            order.push(rec.date);
+          } else {
+            var cur = map[rec.date];
+            // SAFE MERGE: Purana data kabhi delete ya overwrite nahi hoga.
+            // Sirf agar purani field khali ho, tabhi naya data bhara jayega.
+            if (!cur.inTime && rec.inTime) cur.inTime = rec.inTime;
+            if (!cur.outTime && rec.outTime) cur.outTime = rec.outTime;
+            if (!cur.note && rec.note) cur.note = rec.note;
+            if (!cur.photo && rec.photo) cur.photo = rec.photo;
+            if (cur.status === 'present' && !cur.inTime && rec.status && rec.status !== 'present') {
+              cur.status = rec.status;
+            }
+          }
+        }
+
+        (baseList || []).forEach(addOrMerge);
+        (incomingList || []).forEach(addOrMerge);
+        return order.map(function (d) { return map[d]; });
+      }
+
       function loadRecords() {
+        var localArr = [];
+        var embArr = [];
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) return parsed.map(normalizeRecord).filter(Boolean);
+            if (Array.isArray(parsed)) localArr = parsed;
           }
         } catch (e) {}
         var emb = getEmbedded();
-        if (emb && Array.isArray(emb.records)) return emb.records.map(normalizeRecord).filter(Boolean);
-        return [];
+        if (emb && Array.isArray(emb.records)) embArr = emb.records;
+        // Dono (LocalStorage + Embedded) ko safe merge karein — koi data nahi jayega
+        return safeMergeRecords(localArr, embArr);
       }
 
       function loadDeletedRecords() {
