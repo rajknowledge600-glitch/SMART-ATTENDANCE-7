@@ -324,37 +324,195 @@
     }
     .toast-undo-btn:hover { background: #059669; }
 
-    /* Draggable Floating Sync Group (JSON + Excel stacked upar-neeche & together) */
+    /* Independently Draggable Floating Sync Buttons (Saved Position) */
     #floatingSyncGroup {
-      position: fixed;
-      right: 18px;
-      top: 86px;
-      z-index: 55;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: stretch;
-      touch-action: none;
+      position: static;
+      pointer-events: none;
     }
+    #floatingExcelSyncBtn,
     #floatingSyncBtn {
-      background: linear-gradient(135deg, #059669, #047857);
+      position: fixed;
+      z-index: 55;
       color: #ffffff;
       padding: 10px 14px;
       border-radius: 9999px;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
       cursor: grab;
       user-select: none;
+      -webkit-user-select: none;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       font-weight: 700;
       font-size: 12px;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       touch-action: none;
-      transition: box-shadow 0.15s;
+      pointer-events: auto;
+      white-space: nowrap;
+      transition: box-shadow 0.15s, opacity 0.15s;
     }
-    #floatingSyncBtn:active { cursor: grabbing; box-shadow: 0 12px 26px rgba(5, 150, 105, 0.45); }
-    .drag-hint { font-size: 11px; opacity: 0.85; letter-spacing: -1px; }
+    #floatingExcelSyncBtn {
+      right: 18px;
+      top: 86px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+    #floatingSyncBtn {
+      right: 18px;
+      top: 134px;
+      background: linear-gradient(135deg, #059669, #047857);
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+    }
+    #floatingExcelSyncBtn:active,
+    #floatingSyncBtn:active { cursor: grabbing; }
+    #floatingExcelSyncBtn.is-dragging,
+    #floatingSyncBtn.is-dragging,
+    #floatingMonthNav.is-dragging {
+      cursor: grabbing;
+      opacity: 0.92;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.35);
+      transition: none;
+    }
+    .drag-hint { font-size: 12px; opacity: 0.85; letter-spacing: -1px; }
+
+    /* Draggable Floating Month Navigator (Prev | MM.YYYY | Next) */
+    #floatingMonthNav {
+      position: fixed;
+      left: 16px;
+      bottom: 18px;
+      z-index: 56;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.32);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      white-space: nowrap;
+    }
+    .month-nav-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px 0 6px;
+      color: #94a3b8;
+      font-size: 13px;
+      letter-spacing: -1px;
+      cursor: grab;
+    }
+    .month-nav-btn {
+      border: none;
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background-color 0.15s;
+    }
+    .month-nav-btn:hover { background: rgba(255,255,255,0.22); }
+    .month-nav-btn:active { background: rgba(255,255,255,0.3); }
+    .month-nav-center {
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: #059669;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      transition: background-color 0.15s;
+    }
+    .month-nav-center:hover { background: #047857; }
+
+    /* Month / Year Quick Jump Picker Modal */
+    .month-jump-box {
+      max-width: 340px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.28);
+    }
+    .month-jump-year-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 6px 8px;
+      margin: 12px 0;
+    }
+    .year-step-btn {
+      width: 34px;
+      height: 32px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .year-step-btn:hover { background: #e2e8f0; }
+    .year-input {
+      width: 84px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .month-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .month-pick-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .month-pick-btn:hover { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .month-pick-btn.is-active {
+      background: #059669;
+      border-color: #047857;
+      color: #ffffff;
+    }
+    .month-pick-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
 
     /* Sync JSON Info Blocks & Keyboard Shortcut Badges */
     .btn-sync-json { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
@@ -376,7 +534,6 @@
     .sync-status-line.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
     .sync-status-line.err { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
 
-
     /* Fast Sync Button States & Spinner */
     @keyframes syncSpin { to { transform: rotate(360deg); } }
     .sync-spinner {
@@ -384,57 +541,62 @@
       border: 2px solid rgba(255,255,255,0.35); border-top-color: #ffffff;
       border-radius: 50%; animation: syncSpin 0.65s linear infinite;
     }
-    #floatingSyncBtn.is-syncing {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      pointer-events: auto;
-    }
-    #floatingSyncBtn.is-saved {
-      background: linear-gradient(135deg, #059669, #047857);
-    }
-    #floatingSyncBtn.is-error {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-    }
+    #floatingSyncBtn.is-syncing { background: linear-gradient(135deg, #2563eb, #1d4ed8); pointer-events: auto; }
+    #floatingSyncBtn.is-saved { background: linear-gradient(135deg, #059669, #047857); }
+    #floatingSyncBtn.is-error { background: linear-gradient(135deg, #e11d48, #be123c); }
+    #floatingExcelSyncBtn.is-syncing { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    #floatingExcelSyncBtn.is-saved { background: linear-gradient(135deg, #059669, #047857); }
+    #floatingExcelSyncBtn.is-error { background: linear-gradient(135deg, #e11d48, #be123c); }
     .sync-badge-fast {
       font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 9999px;
       background: rgba(255,255,255,0.2); color: #fff;
     }
 
-  
-    #floatingExcelSyncBtn {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 9999px;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-      cursor: grab;
-      user-select: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 700;
-      font-size: 12px;
-      border: 1px solid rgba(255,255,255,0.25);
-      touch-action: none;
-      transition: box-shadow 0.15s;
-    }
-    #floatingExcelSyncBtn:active { cursor: grabbing; box-shadow: 0 12px 26px rgba(37, 99, 235, 0.45); }
-    #floatingExcelSyncBtn.is-syncing { background: linear-gradient(135deg, #0284c7, #0369a1); }
-    #floatingExcelSyncBtn.is-saved { background: linear-gradient(135deg, #059669, #047857); }
-    #floatingExcelSyncBtn.is-error { background: linear-gradient(135deg, #e11d48, #be123c); }
-
   </style>
 </head>
 <body>
 
-  <!-- Draggable Floating Sync Group (Excel + JSON) -->
-  <div id="floatingSyncGroup" title="Drag karke kahin bhi rakhein">
-    <div id="floatingExcelSyncBtn" title="Click = Manual Push to Drive Excel (Google Sheet)">
+  <!-- Independently Draggable Floating Sync Buttons (Excel + JSON) -->
+  <div id="floatingSyncGroup">
+    <div id="floatingExcelSyncBtn" title="Click = Push to Drive Excel | Drag = Move & Save Position">
       <span>📊 Sync Drive Excel</span>
       <span class="drag-hint">⋮⋮</span>
     </div>
-    <div id="floatingSyncBtn" title="Click = Manual Push to Drive JSON (data.json)">
+    <div id="floatingSyncBtn" title="Click = Push to Drive JSON | Drag = Move & Save Position">
       <span>☁️ Sync Drive JSON</span>
       <span class="drag-hint">⋮⋮</span>
+    </div>
+  </div>
+
+  <!-- Draggable Floating Month Navigator (Prev | MM.YYYY | Next) -->
+  <div id="floatingMonthNav" title="Drag = Move & Save Position | Center click = Direct Month Jump">
+    <span class="month-nav-handle" title="Drag karke kahin bhi rakhein">⋮⋮</span>
+    <button id="btn-month-prev" type="button" class="month-nav-btn" title="Previous Month">‹ Prev</button>
+    <button id="btn-month-center" type="button" class="month-nav-center" title="Click karke direct kisi bhi Month/Year par jayein">12.2026</button>
+    <button id="btn-month-next" type="button" class="month-nav-btn" title="Next Month">Next ›</button>
+  </div>
+
+  <!-- Direct Month & Year Jump Picker Modal -->
+  <div id="month-jump-modal" class="modal-backdrop hidden">
+    <div class="month-jump-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h3 class="modal-title" style="margin:0;font-size:15px;">Jump to Month / Year</h3>
+        <button id="btn-close-month-jump" type="button" class="btn btn-soft" style="padding:4px 9px;font-size:11px;">✕</button>
+      </div>
+      <p class="modal-sub" style="margin:4px 0 0;font-size:11px;">Year select karein aur month par click karte hi seedha us mahine par pahunch jayenge.</p>
+
+      <div class="month-jump-year-bar">
+        <button id="btn-jump-year-prev" type="button" class="year-step-btn" title="Previous Year">‹</button>
+        <input id="input-jump-year" type="number" class="year-input" min="2000" max="2100" value="2026">
+        <button id="btn-jump-year-next" type="button" class="year-step-btn" title="Next Year">›</button>
+      </div>
+
+      <div id="month-jump-grid" class="month-jump-grid"></div>
+
+      <div class="modal-footer" style="justify-content:space-between;margin-top:12px;">
+        <button id="btn-jump-today-month" type="button" class="btn btn-month" style="padding:6px 10px;font-size:11px;">Current Month</button>
+        <button id="btn-cancel-month-jump" type="button" class="btn btn-soft" style="padding:6px 10px;font-size:11px;">Close</button>
+      </div>
     </div>
   </div>
 
@@ -1463,7 +1625,7 @@
       }
 
       function loadSettings() {
-        var def = { autoCheckInOnOpen: false, autoCheckOutOnClose: false, weekOffDay: 0, lastEditedDate: '', defaultLocation: '', jsonLocation: '', jsonWebUrl: '', jsonFileId: '', jsonFolderId: '', excelWebUrl: '', excelFileId: '', excelFolderId: '' };
+        var def = { autoCheckInOnOpen: false, autoCheckOutOnClose: false, weekOffDay: 0, lastEditedDate: '', defaultLocation: '', jsonLocation: '', jsonWebUrl: '', jsonFileId: '', jsonFolderId: '', excelWebUrl: '', excelFileId: '', excelFolderId: '', excelFloatPos: null, jsonFloatPos: null, monthNavPos: null };
         try {
           var raw = localStorage.getItem(SETTINGS_KEY);
           if (raw) return Object.assign({}, def, JSON.parse(raw));
@@ -1521,6 +1683,7 @@
         if (el.filterMonth.value !== targetMonth) {
           el.filterMonth.value = targetMonth;
           renderHistory();
+          if (typeof updateMonthNavLabel === 'function') updateMonthNavLabel();
         }
         var row = el.historyTbody.querySelector('tr[data-date="' + targetDate + '"]');
         if (!row) return;
@@ -3137,7 +3300,7 @@
         el.cameraPanel.classList.add('hidden');
       });
 
-      el.filterMonth.addEventListener('change', renderHistory);
+      el.filterMonth.addEventListener('change', function () { renderHistory(); if (typeof updateMonthNavLabel === 'function') updateMonthNavLabel(); });
 
       el.btnJumpLastEdited.addEventListener('click', function () {
         scrollToLastEditedDate(false);
@@ -3579,51 +3742,7 @@
         if (e.altKey && e.shiftKey && e.code === 'KeyK') { e.preventDefault(); pullJsonFromDrive(false); }
       });
 
-      // --- Draggable Floating "Sync Drive Now" Button (Saved Position) ---
-      var FLOAT_POS_KEY = 'smart_attendance_float_pos_v1';
-      var floatBtn = document.getElementById('floatingSyncBtn');
-      if (floatBtn) {
-        try {
-          var savedPos = JSON.parse(localStorage.getItem(FLOAT_POS_KEY) || 'null');
-          if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
-            var clampedLeft = Math.max(4, Math.min(window.innerWidth - 150, savedPos.left));
-            var clampedTop = Math.max(4, Math.min(window.innerHeight - 50, savedPos.top));
-            floatBtn.style.right = 'auto';
-            floatBtn.style.left = clampedLeft + 'px';
-            floatBtn.style.top = clampedTop + 'px';
-          }
-        } catch (e) {}
-
-        var isDragging = false, dragMoved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-        floatBtn.addEventListener('pointerdown', function (e) {
-          isDragging = true;
-          dragMoved = false;
-          var rect = floatBtn.getBoundingClientRect();
-          startX = e.clientX;
-          startY = e.clientY;
-          origLeft = rect.left;
-          origTop = rect.top;
-          try { floatBtn.setPointerCapture(e.pointerId); } catch (err) {}
-        });
-        floatBtn.addEventListener('pointermove', function (e) {
-          if (!isDragging) return;
-          var dx = e.clientX - startX;
-          var dy = e.clientY - startY;
-          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
-          var newLeft = Math.max(4, Math.min(window.innerWidth - floatBtn.offsetWidth - 4, origLeft + dx));
-          var newTop = Math.max(4, Math.min(window.innerHeight - floatBtn.offsetHeight - 4, origTop + dy));
-          floatBtn.style.right = 'auto';
-          floatBtn.style.left = newLeft + 'px';
-          floatBtn.style.top = newTop + 'px';
-        });
-        floatBtn.addEventListener('pointerup', function (e) {
-          if (!isDragging) return;
-          isDragging = false;
-          try { floatBtn.releasePointerCapture(e.pointerId); } catch (err) {}
-          if (!dragMoved) syncJsonToDrive(true);
-        });
-      }
-
+      // --- Persistent Drag & Month Nav initialized below ---
 
       // --- Attendance Master Excel Sync (Google Sheet Push / Pull) ---
       function getMasterExcelRows() {
@@ -3755,24 +3874,6 @@
         showToast('Attendance_Master_File.xlsx downloaded ✓');
       });
 
-      var floatExcelBtn = document.getElementById('floatingExcelSyncBtn');
-      if (floatExcelBtn) {
-        var exDrag = false, exMoved = false, exSX = 0, exSY = 0;
-        floatExcelBtn.addEventListener('pointerdown', function (e) {
-          exDrag = true; exMoved = false;
-          exSX = e.clientX; exSY = e.clientY;
-        });
-        floatExcelBtn.addEventListener('pointermove', function (e) {
-          if (!exDrag) return;
-          if (Math.abs(e.clientX - exSX) > 4 || Math.abs(e.clientY - exSY) > 4) exMoved = true;
-        });
-        floatExcelBtn.addEventListener('pointerup', function () {
-          if (!exDrag) return;
-          exDrag = false;
-          if (!exMoved) syncExcelToDrive(true);
-        });
-      }
-
       // --- Manual Location & File Location Wiring ---
       var inputTodayLoc = document.getElementById('input-today-location');
       var btnSaveLoc = document.getElementById('btn-save-location');
@@ -3870,49 +3971,296 @@
         });
       }
 
-      // --- Unified Draggable Floating Group (JSON + Excel stacked upar-neeche) ---
-      var FLOAT_GROUP_KEY = 'smart_attendance_float_group_pos_v1';
-      var floatGroup = document.getElementById('floatingSyncGroup');
-      if (floatGroup) {
+      // --- Persistent Drag & Drop Helper (localStorage + settings, Mouse & Touch) ---
+      var EXCEL_FLOAT_POS_KEY = 'smart_attendance_excel_float_pos_v2';
+      var JSON_FLOAT_POS_KEY = 'smart_attendance_json_float_pos_v2';
+      var MONTH_NAV_POS_KEY = 'smart_attendance_month_nav_pos_v1';
+
+      function clampToViewport(elem, left, top) {
+        var w = elem.offsetWidth || 120;
+        var h = elem.offsetHeight || 40;
+        var maxLeft = Math.max(4, window.innerWidth - w - 4);
+        var maxTop = Math.max(4, window.innerHeight - h - 4);
+        return {
+          left: Math.round(Math.max(4, Math.min(maxLeft, left))),
+          top: Math.round(Math.max(4, Math.min(maxTop, top)))
+        };
+      }
+
+      function applyFloatingPos(elem, pos) {
+        if (!elem || !pos || typeof pos.left !== 'number' || typeof pos.top !== 'number') return;
+        var c = clampToViewport(elem, pos.left, pos.top);
+        elem.style.right = 'auto';
+        elem.style.bottom = 'auto';
+        elem.style.left = c.left + 'px';
+        elem.style.top = c.top + 'px';
+      }
+
+      function loadSavedFloatingPos(storageKey, settingsKey) {
         try {
-          var savedG = JSON.parse(localStorage.getItem(FLOAT_GROUP_KEY) || 'null');
-          if (savedG && typeof savedG.left === 'number' && typeof savedG.top === 'number') {
-            floatGroup.style.right = 'auto';
-            floatGroup.style.left = Math.max(4, Math.min(window.innerWidth - 160, savedG.left)) + 'px';
-            floatGroup.style.top = Math.max(4, Math.min(window.innerHeight - 90, savedG.top)) + 'px';
+          var raw = localStorage.getItem(storageKey);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p.left === 'number' && typeof p.top === 'number') return p;
           }
         } catch (e) {}
-        var gDrag = false, gSX = 0, gSY = 0, gOL = 0, gOT = 0;
-        floatGroup.addEventListener('pointerdown', function (e) {
-          if (e.target && e.target.closest && (e.target.closest('#floatingExcelSyncBtn') || e.target.closest('#floatingSyncBtn'))) return;
-          gDrag = true;
-          var r = floatGroup.getBoundingClientRect();
-          gSX = e.clientX; gSY = e.clientY; gOL = r.left; gOT = r.top;
-          try { floatGroup.setPointerCapture(e.pointerId); } catch (err) {}
+        if (settings && settings[settingsKey] && typeof settings[settingsKey].left === 'number' && typeof settings[settingsKey].top === 'number') {
+          return settings[settingsKey];
+        }
+        return null;
+      }
+
+      function saveFloatingPos(storageKey, settingsKey, pos) {
+        try { localStorage.setItem(storageKey, JSON.stringify(pos)); } catch (e) {}
+        if (settings) {
+          settings[settingsKey] = { left: pos.left, top: pos.top };
+          saveSettings();
+        }
+      }
+
+      var draggableItems = [];
+
+      function makeDraggableFloating(elem, storageKey, settingsKey, onClick) {
+        if (!elem) return;
+        draggableItems.push({ elem: elem, storageKey: storageKey, settingsKey: settingsKey });
+
+        var initialPos = loadSavedFloatingPos(storageKey, settingsKey);
+        if (initialPos) {
+          applyFloatingPos(elem, initialPos);
+        }
+
+        var isDragging = false;
+        var dragMoved = false;
+        var startX = 0;
+        var startY = 0;
+        var origLeft = 0;
+        var origTop = 0;
+        var activePointerId = null;
+        var downTarget = null;
+        var capturedPointer = false;
+
+        elem.addEventListener('pointerdown', function (e) {
+          if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+          isDragging = true;
+          dragMoved = false;
+          capturedPointer = false;
+          activePointerId = e.pointerId;
+          downTarget = e.target;
+          var r = elem.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = r.left;
+          origTop = r.top;
         });
-        floatGroup.addEventListener('pointermove', function (e) {
-          if (!gDrag) return;
-          var dx = e.clientX - gSX, dy = e.clientY - gSY;
-          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-            floatGroup.style.right = 'auto';
-            floatGroup.style.left = Math.max(4, Math.min(window.innerWidth - floatGroup.offsetWidth - 4, gOL + dx)) + 'px';
-            floatGroup.style.top = Math.max(4, Math.min(window.innerHeight - floatGroup.offsetHeight - 4, gOT + dy)) + 'px';
+
+        elem.addEventListener('pointermove', function (e) {
+          if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          if (!dragMoved && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+            dragMoved = true;
+            elem.classList.add('is-dragging');
+            try {
+              elem.setPointerCapture(e.pointerId);
+              capturedPointer = true;
+            } catch (err) {}
+          }
+          if (dragMoved) {
+            var c = clampToViewport(elem, origLeft + dx, origTop + dy);
+            elem.style.right = 'auto';
+            elem.style.bottom = 'auto';
+            elem.style.left = c.left + 'px';
+            elem.style.top = c.top + 'px';
           }
         });
-        floatGroup.addEventListener('pointerup', function (e) {
-          if (!gDrag) return;
-          gDrag = false;
-          try { floatGroup.releasePointerCapture(e.pointerId); } catch (err) {}
-          var r = floatGroup.getBoundingClientRect();
-          try { localStorage.setItem(FLOAT_GROUP_KEY, JSON.stringify({ left: r.left, top: r.top })); } catch (err) {}
+
+        function finishDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          elem.classList.remove('is-dragging');
+          if (capturedPointer && activePointerId !== null) {
+            try { elem.releasePointerCapture(activePointerId); } catch (err) {}
+          }
+          var tapTarget = downTarget || (e && e.target);
+          capturedPointer = false;
+          activePointerId = null;
+          downTarget = null;
+          if (dragMoved) {
+            var r = elem.getBoundingClientRect();
+            var finalPos = clampToViewport(elem, r.left, r.top);
+            saveFloatingPos(storageKey, settingsKey, finalPos);
+            showToast('Position saved');
+          } else if (typeof onClick === 'function') {
+            onClick(e, tapTarget);
+          }
+        }
+
+        elem.addEventListener('pointerup', finishDrag);
+        elem.addEventListener('pointercancel', finishDrag);
+      }
+
+      window.addEventListener('resize', function () {
+        draggableItems.forEach(function (item) {
+          var pos = loadSavedFloatingPos(item.storageKey, item.settingsKey);
+          if (pos) applyFloatingPos(item.elem, pos);
+        });
+      });
+
+      // Initialize Draggable Excel & JSON Sync Buttons
+      makeDraggableFloating(
+        document.getElementById('floatingExcelSyncBtn'),
+        EXCEL_FLOAT_POS_KEY,
+        'excelFloatPos',
+        function () { syncExcelToDrive(true); }
+      );
+
+      makeDraggableFloating(
+        document.getElementById('floatingSyncBtn'),
+        JSON_FLOAT_POS_KEY,
+        'jsonFloatPos',
+        function () { syncJsonToDrive(true); }
+      );
+
+      // --- Draggable Floating Month Navigator (Prev | MM.YYYY | Next) + Direct Jump ---
+      var monthNavEl = document.getElementById('floatingMonthNav');
+      var btnMonthPrev = document.getElementById('btn-month-prev');
+      var btnMonthCenter = document.getElementById('btn-month-center');
+      var btnMonthNext = document.getElementById('btn-month-next');
+
+      var monthJumpModal = document.getElementById('month-jump-modal');
+      var btnCloseMonthJump = document.getElementById('btn-close-month-jump');
+      var btnCancelMonthJump = document.getElementById('btn-cancel-month-jump');
+      var btnJumpYearPrev = document.getElementById('btn-jump-year-prev');
+      var btnJumpYearNext = document.getElementById('btn-jump-year-next');
+      var inputJumpYear = document.getElementById('input-jump-year');
+      var monthJumpGrid = document.getElementById('month-jump-grid');
+      var btnJumpTodayMonth = document.getElementById('btn-jump-today-month');
+
+      function formatMonthDot(ym) {
+        if (!ym || !/^\d{4}-\d{2}$/.test(ym)) ym = todayISO().slice(0, 7);
+        var p = ym.split('-');
+        return p[1] + '.' + p[0];
+      }
+
+      function updateMonthNavLabel() {
+        if (!btnMonthCenter) return;
+        var ym = el.filterMonth.value || todayISO().slice(0, 7);
+        btnMonthCenter.textContent = formatMonthDot(ym);
+      }
+
+      function setActiveMonth(ym, showMsg) {
+        if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return;
+        el.filterMonth.value = ym;
+        renderHistory();
+        updateMonthNavLabel();
+        if (showMsg) showToast('Opened ' + formatMonthDot(ym));
+      }
+
+      function shiftActiveMonth(delta) {
+        var cur = el.filterMonth.value || todayISO().slice(0, 7);
+        var p = cur.split('-');
+        var y = parseInt(p[0], 10);
+        var m = parseInt(p[1], 10) - 1;
+        var dt = new Date(y, m + delta, 1);
+        var nextYm = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+        setActiveMonth(nextYm, true);
+      }
+
+      function renderMonthJumpGrid(selectedYear) {
+        if (!monthJumpGrid) return;
+        var activeYm = el.filterMonth.value || todayISO().slice(0, 7);
+        var y = parseInt(selectedYear, 10);
+        if (!y || y < 2000 || y > 2100) y = new Date().getFullYear();
+        if (inputJumpYear) inputJumpYear.value = String(y);
+        monthJumpGrid.innerHTML = '';
+
+        for (var i = 0; i < 12; i++) {
+          (function (idx) {
+            var mm = String(idx + 1).padStart(2, '0');
+            var ym = y + '-' + mm;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'month-pick-btn' + (ym === activeYm ? ' is-active' : '');
+            btn.innerHTML = '<span>' + mm + '.' + y + '</span><span class="month-pick-sub">' + MONTH_SHORT[idx] + '</span>';
+            btn.addEventListener('click', function () {
+              setActiveMonth(ym, true);
+              closeMonthJumpModal();
+            });
+            monthJumpGrid.appendChild(btn);
+          })(i);
+        }
+      }
+
+      function openMonthJumpModal() {
+        if (!monthJumpModal) return;
+        var cur = el.filterMonth.value || todayISO().slice(0, 7);
+        var curYear = parseInt(cur.split('-')[0], 10) || new Date().getFullYear();
+        renderMonthJumpGrid(curYear);
+        monthJumpModal.classList.remove('hidden');
+      }
+
+      function closeMonthJumpModal() {
+        if (monthJumpModal) monthJumpModal.classList.add('hidden');
+      }
+
+      if (btnCloseMonthJump) btnCloseMonthJump.addEventListener('click', closeMonthJumpModal);
+      if (btnCancelMonthJump) btnCancelMonthJump.addEventListener('click', closeMonthJumpModal);
+      if (monthJumpModal) {
+        monthJumpModal.addEventListener('click', function (e) {
+          if (e.target === monthJumpModal) closeMonthJumpModal();
+        });
+      }
+      if (btnJumpYearPrev) {
+        btnJumpYearPrev.addEventListener('click', function () {
+          var y = (parseInt(inputJumpYear.value, 10) || new Date().getFullYear()) - 1;
+          renderMonthJumpGrid(Math.max(2000, y));
+        });
+      }
+      if (btnJumpYearNext) {
+        btnJumpYearNext.addEventListener('click', function () {
+          var y = (parseInt(inputJumpYear.value, 10) || new Date().getFullYear()) + 1;
+          renderMonthJumpGrid(Math.min(2100, y));
+        });
+      }
+      if (inputJumpYear) {
+        inputJumpYear.addEventListener('change', function () {
+          renderMonthJumpGrid(inputJumpYear.value);
+        });
+      }
+      if (btnJumpTodayMonth) {
+        btnJumpTodayMonth.addEventListener('click', function () {
+          setActiveMonth(todayISO().slice(0, 7), true);
+          closeMonthJumpModal();
         });
       }
 
-      // Init
+      // Wire drag-vs-click on the entire floatingMonthNav bar so user can drag from anywhere
+      // while clean taps on Prev / 12.2026 / Next still trigger their action immediately
+      if (monthNavEl) {
+        makeDraggableFloating(
+          monthNavEl,
+          MONTH_NAV_POS_KEY,
+          'monthNavPos',
+          function (e, tapTarget) {
+            var target = tapTarget || (e && e.target);
+            if (!target || !target.closest) return;
+            if (target.closest('#btn-month-prev')) {
+              shiftActiveMonth(-1);
+            } else if (target.closest('#btn-month-next')) {
+              shiftActiveMonth(1);
+            } else if (target.closest('#btn-month-center')) {
+              openMonthJumpModal();
+            }
+          }
+        );
+      }
+
+            // Init
       var initialMonth = isValidISODate(settings.lastEditedDate)
         ? settings.lastEditedDate.slice(0, 7)
         : todayISO().slice(0, 7);
       el.filterMonth.value = initialMonth;
+      if (typeof updateMonthNavLabel === 'function') updateMonthNavLabel();
       updateClock();
       setInterval(updateClock, 1000);
 
