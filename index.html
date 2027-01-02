@@ -552,6 +552,155 @@
       background: rgba(255,255,255,0.2); color: #fff;
     }
 
+    /* Overtime Summary & Table Column */
+    .stat-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #047857;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+    .stat-sub-muted {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .ot-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      white-space: nowrap;
+    }
+
+    /* Month Target & General Notes Box (below Face Camera Stamp) */
+    .month-target-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .month-target-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .month-target-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .month-target-pill {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .month-target-textarea {
+      width: 100%;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-family: inherit;
+      line-height: 1.4;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      resize: vertical;
+      min-height: 54px;
+      outline: none;
+    }
+    .month-target-textarea:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+    }
+    .month-target-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .month-note-hint {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Floating Auto-Fetch Note Suggestions Popup */
+    .suggest-popup {
+      position: fixed;
+      z-index: 120;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 4px;
+      min-width: 180px;
+    }
+    .suggest-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 12px;
+      font-family: inherit;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      line-height: 1.3;
+    }
+    .suggest-item:hover,
+    .suggest-item.is-active {
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .suggest-item-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .suggest-item mark {
+      background: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+    .suggest-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -679,6 +828,25 @@
         <button id="btn-open-cam" type="button" class="btn btn-cam">Face Camera Stamp</button>
       </div>
 
+      <!-- Month Target & General Notes (Below Face Camera Stamp) -->
+      <div id="month-target-box" class="month-target-box">
+        <div class="month-target-head">
+          <div class="month-target-title">
+            <span>📌 Month Target &amp; Notes</span>
+            <span id="month-target-label" class="month-target-pill tabular-nums">12.2026</span>
+          </div>
+          <span id="month-note-saved-hint" class="month-note-hint">Auto-fetch enabled</span>
+        </div>
+        <textarea id="input-month-note" rows="2" class="month-target-textarea" placeholder="Is mahine ka target ya notes likhein (e.g. Target: 26 Present, 55h OT goal)..."></textarea>
+        <div class="month-target-footer">
+          <span class="month-note-hint">Type karte hi milta-julta data auto-fetch hoga — tap karke fill karein.</span>
+          <div style="display:flex;gap:6px;">
+            <button id="btn-clear-month-note" type="button" class="btn btn-soft" style="padding:5px 10px;font-size:11px;">Clear</button>
+            <button id="btn-save-month-note" type="button" class="btn btn-add" style="padding:5px 11px;font-size:11px;">Save Target / Note</button>
+          </div>
+        </div>
+      </div>
+
       <div class="note-row">
         <input id="input-today-note" type="text" class="input-text" placeholder="Optional note for today (e.g. Site Visit / Office / Leave Reason)...">
         <button id="btn-save-note" type="button" class="btn btn-soft">Save Note</button>
@@ -710,6 +878,7 @@
       <div class="stat-card">
         <div class="stat-title">Present Days</div>
         <div id="stat-present" class="stat-num tabular-nums" style="color:#047857;">20</div>
+        <div id="stat-present-sub" class="stat-sub-muted tabular-nums">8:30h = 1 Present</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Leaves</div>
@@ -724,8 +893,10 @@
         <div id="stat-completed" class="stat-num tabular-nums">18</div>
       </div>
       <div class="stat-card">
-        <div class="stat-title">Total Hours</div>
-        <div id="stat-hours" class="stat-num tabular-nums" style="color:#4338ca;">175h 36m</div>
+        <div class="stat-title">Overtime (÷ 8h)</div>
+        <div id="stat-hours" class="stat-num tabular-nums" style="color:#4338ca;">25h 36m</div>
+        <div id="stat-ot-present" class="stat-sub tabular-nums">25.6h ÷ 8 = 3.2 Present</div>
+        <div id="stat-total-sub" class="stat-sub-muted tabular-nums">Total: 175h 36m</div>
       </div>
       <div class="stat-card">
         <div class="stat-title">Avg. Hours/Day</div>
@@ -765,6 +936,7 @@
               <th>In Time</th>
               <th>Out Time</th>
               <th>Hours</th>
+              <th>Overtime</th>
               <th>Photo / Note</th>
               <th style="text-align:right;">Action</th>
             </tr>
@@ -1061,6 +1233,8 @@
       </div>
     </div>
   </div>
+
+  <div id="note-suggest-popup" class="suggest-popup hidden" role="listbox" aria-label="Saved note suggestions"></div>
 
   <div id="toast" class="toast hidden"><span id="toast-text">File HTML &amp; data.json Saved in Drive - Auto Saved ✓</span><button id="toast-undo" type="button" class="toast-undo-btn hidden">Undo</button></div>
 
@@ -1625,7 +1799,7 @@
       }
 
       function loadSettings() {
-        var def = { autoCheckInOnOpen: false, autoCheckOutOnClose: false, weekOffDay: 0, lastEditedDate: '', defaultLocation: '', jsonLocation: '', jsonWebUrl: '', jsonFileId: '', jsonFolderId: '', excelWebUrl: '', excelFileId: '', excelFolderId: '', excelFloatPos: null, jsonFloatPos: null, monthNavPos: null };
+        var def = { autoCheckInOnOpen: false, autoCheckOutOnClose: false, weekOffDay: 0, lastEditedDate: '', defaultLocation: '', jsonLocation: '', jsonWebUrl: '', jsonFileId: '', jsonFolderId: '', excelWebUrl: '', excelFileId: '', excelFolderId: '', excelFloatPos: null, jsonFloatPos: null, monthNavPos: null, monthlyNotes: {}, savedNotes: [], savedMonthlyNotes: [] };
         try {
           var raw = localStorage.getItem(SETTINGS_KEY);
           if (raw) return Object.assign({}, def, JSON.parse(raw));
@@ -1737,8 +1911,17 @@
         statLeaves: document.getElementById('stat-leaves'),
         statHalf: document.getElementById('stat-half'),
         statCompleted: document.getElementById('stat-completed'),
+        statPresentSub: document.getElementById('stat-present-sub'),
         statHours: document.getElementById('stat-hours'),
+        statOtPresent: document.getElementById('stat-ot-present'),
+        statTotalSub: document.getElementById('stat-total-sub'),
         statAvg: document.getElementById('stat-avg'),
+        monthTargetLabel: document.getElementById('month-target-label'),
+        inputMonthNote: document.getElementById('input-month-note'),
+        btnSaveMonthNote: document.getElementById('btn-save-month-note'),
+        btnClearMonthNote: document.getElementById('btn-clear-month-note'),
+        monthNoteSavedHint: document.getElementById('month-note-saved-hint'),
+        noteSuggestPopup: document.getElementById('note-suggest-popup'),
         filterMonth: document.getElementById('filter-month'),
         selectWeekOffDay: document.getElementById('select-weekoff-day'),
         btnOpenTrash: document.getElementById('btn-open-trash'),
@@ -2226,11 +2409,296 @@
         return Math.max(0, minsB - minsA);
       }
 
+      var STANDARD_SHIFT_MINS = 510; // 8 hours 30 minutes = 1 Present
+      var OT_PRESENT_DIVISOR_HOURS = 8; // e.g. 55 hours overtime / 8 = 6.875 present
+
+      function calcOvertimeMins(mins) {
+        if (!mins || mins <= STANDARD_SHIFT_MINS) return 0;
+        return mins - STANDARD_SHIFT_MINS;
+      }
+
+      function formatDecimalTrim(num, maxDec) {
+        var n = Number(num);
+        if (!isFinite(n)) return '0';
+        return n.toFixed(maxDec).replace(/\.?0+$/, '') || '0';
+      }
+
       function formatDuration(mins) {
         if (!mins || mins <= 0) return '--';
         var h = Math.floor(mins / 60);
         var m = mins % 60;
         return h + 'h ' + m + 'm';
+      }
+
+      function formatDurationZero(mins) {
+        if (!mins || mins <= 0) return '0h 0m';
+        return formatDuration(mins);
+      }
+
+      // --- Saved Notes & Floating Auto-Fetch Suggestion Engine ---
+      function ensureNoteSettings() {
+        if (!settings.monthlyNotes || typeof settings.monthlyNotes !== 'object') settings.monthlyNotes = {};
+        if (!Array.isArray(settings.savedNotes)) settings.savedNotes = [];
+        if (!Array.isArray(settings.savedMonthlyNotes)) settings.savedMonthlyNotes = [];
+      }
+
+      function rememberSavedNote(text, scope) {
+        var clean = String(text || '').trim();
+        if (!clean) return;
+        ensureNoteSettings();
+        var arr = scope === 'monthly' ? settings.savedMonthlyNotes : settings.savedNotes;
+        var lower = clean.toLowerCase();
+        for (var i = arr.length - 1; i >= 0; i--) {
+          if (String(arr[i] || '').toLowerCase() === lower) {
+            arr.splice(i, 1);
+          }
+        }
+        arr.unshift(clean);
+        if (arr.length > 80) arr.length = 80;
+      }
+
+      function getNoteSuggestions(query, scope) {
+        ensureNoteSettings();
+        var q = String(query || '').trim().toLowerCase();
+        var map = {};
+
+        function addCandidate(raw, badge, weight) {
+          var txt = String(raw || '').trim();
+          if (!txt) return;
+          var key = txt.toLowerCase();
+          if (!map[key]) {
+            map[key] = { text: txt, count: 0, badge: badge || '', weight: weight || 0 };
+          }
+          map[key].count++;
+          if (weight > map[key].weight) map[key].weight = weight;
+          if (!map[key].badge && badge) map[key].badge = badge;
+        }
+
+        if (scope === 'monthly') {
+          Object.keys(settings.monthlyNotes || {}).sort().reverse().forEach(function (ym) {
+            var val = settings.monthlyNotes[ym];
+            if (val) addCandidate(val, ym.slice(5, 7) + '.' + ym.slice(0, 4), 3);
+          });
+          settings.savedMonthlyNotes.forEach(function (txt) { addCandidate(txt, 'Target', 2); });
+          records.forEach(function (r) { if (r && r.note) addCandidate(r.note, 'Note', 1); });
+          settings.savedNotes.forEach(function (txt) { addCandidate(txt, 'Note', 1); });
+        } else {
+          records.forEach(function (r) { if (r && r.note) addCandidate(r.note, '', 3); });
+          settings.savedNotes.forEach(function (txt) { addCandidate(txt, '', 2); });
+          Object.keys(settings.monthlyNotes || {}).forEach(function (ym) {
+            var val = settings.monthlyNotes[ym];
+            if (val) addCandidate(val, ym.slice(5, 7) + '.' + ym.slice(0, 4), 1);
+          });
+        }
+
+        var items = Object.keys(map).map(function (k) { return map[k]; });
+        if (q) {
+          items = items.filter(function (item) {
+            var low = item.text.toLowerCase();
+            return low.indexOf(q) !== -1 && low !== q;
+          });
+        }
+
+        items.sort(function (a, b) {
+          if (q) {
+            var aPrefix = a.text.toLowerCase().indexOf(q) === 0 ? 1 : 0;
+            var bPrefix = b.text.toLowerCase().indexOf(q) === 0 ? 1 : 0;
+            if (aPrefix !== bPrefix) return bPrefix - aPrefix;
+          }
+          if (a.weight !== b.weight) return b.weight - a.weight;
+          if (a.count !== b.count) return b.count - a.count;
+          return a.text.localeCompare(b.text);
+        });
+
+        return items.slice(0, 8);
+      }
+
+      var activeSuggestInput = null;
+      var activeSuggestCallback = null;
+      var activeSuggestItems = [];
+      var activeSuggestIdx = -1;
+      var suggestBlurTimer = null;
+
+      function hideNoteSuggest() {
+        activeSuggestInput = null;
+        activeSuggestCallback = null;
+        activeSuggestItems = [];
+        activeSuggestIdx = -1;
+        if (el.noteSuggestPopup) {
+          el.noteSuggestPopup.classList.add('hidden');
+          el.noteSuggestPopup.innerHTML = '';
+        }
+      }
+
+      function positionNoteSuggest(inputEl) {
+        if (!el.noteSuggestPopup || !inputEl) return;
+        var rect = inputEl.getBoundingClientRect();
+        var popW = Math.max(200, Math.min(340, Math.max(rect.width, 220)));
+        var left = Math.max(8, Math.min(rect.left, window.innerWidth - popW - 8));
+        el.noteSuggestPopup.style.width = popW + 'px';
+        el.noteSuggestPopup.style.left = left + 'px';
+
+        var popH = el.noteSuggestPopup.offsetHeight || 160;
+        var spaceBelow = window.innerHeight - rect.bottom - 10;
+        if (spaceBelow < popH && rect.top > popH + 10) {
+          el.noteSuggestPopup.style.top = Math.max(8, rect.top - popH - 4) + 'px';
+        } else {
+          el.noteSuggestPopup.style.top = Math.min(window.innerHeight - 48, rect.bottom + 4) + 'px';
+        }
+      }
+
+      function highlightMatchNode(text, query) {
+        var span = document.createElement('span');
+        span.className = 'suggest-item-text';
+        var q = String(query || '').trim();
+        if (!q) {
+          span.textContent = text;
+          return span;
+        }
+        var low = text.toLowerCase();
+        var idx = low.indexOf(q.toLowerCase());
+        if (idx === -1) {
+          span.textContent = text;
+          return span;
+        }
+        if (idx > 0) span.appendChild(document.createTextNode(text.slice(0, idx)));
+        var mark = document.createElement('mark');
+        mark.textContent = text.slice(idx, idx + q.length);
+        span.appendChild(mark);
+        if (idx + q.length < text.length) span.appendChild(document.createTextNode(text.slice(idx + q.length)));
+        return span;
+      }
+
+      function updateSuggestActiveClass() {
+        if (!el.noteSuggestPopup) return;
+        var btns = el.noteSuggestPopup.querySelectorAll('.suggest-item');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', i === activeSuggestIdx);
+        }
+      }
+
+      function showNoteSuggest(inputEl, scope, onSelect) {
+        if (!el.noteSuggestPopup || !inputEl) return;
+        var q = inputEl.value || '';
+        var list = getNoteSuggestions(q, scope);
+        if (!list.length) {
+          hideNoteSuggest();
+          return;
+        }
+        activeSuggestInput = inputEl;
+        activeSuggestCallback = onSelect;
+        activeSuggestItems = list;
+        activeSuggestIdx = -1;
+
+        el.noteSuggestPopup.innerHTML = '';
+        list.forEach(function (item, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggest-item';
+          btn.setAttribute('role', 'option');
+          btn.appendChild(highlightMatchNode(item.text, q));
+
+          var badgeText = item.badge || (item.count > 1 ? item.count + '×' : '');
+          if (badgeText) {
+            var b = document.createElement('span');
+            b.className = 'suggest-badge';
+            b.textContent = badgeText;
+            btn.appendChild(b);
+          }
+
+          var picked = false;
+          function pickItem(ev) {
+            if (ev) ev.preventDefault();
+            if (picked) return;
+            picked = true;
+            if (suggestBlurTimer) { clearTimeout(suggestBlurTimer); suggestBlurTimer = null; }
+            var val = item.text;
+            var cb = onSelect;
+            inputEl.value = val;
+            hideNoteSuggest();
+            if (typeof cb === 'function') cb(val);
+          }
+
+          btn.addEventListener('pointerdown', pickItem);
+          btn.addEventListener('mousedown', pickItem);
+          btn.addEventListener('click', pickItem);
+          btn.addEventListener('mouseenter', function () {
+            activeSuggestIdx = idx;
+            updateSuggestActiveClass();
+          });
+          el.noteSuggestPopup.appendChild(btn);
+        });
+
+        el.noteSuggestPopup.classList.remove('hidden');
+        positionNoteSuggest(inputEl);
+      }
+
+      function attachNoteAutoFetch(inputEl, scope, onSelect) {
+        if (!inputEl) return;
+        inputEl.setAttribute('autocomplete', 'off');
+        inputEl.addEventListener('focus', function () {
+          if (suggestBlurTimer) { clearTimeout(suggestBlurTimer); suggestBlurTimer = null; }
+          showNoteSuggest(inputEl, scope, onSelect);
+        });
+        inputEl.addEventListener('input', function () {
+          showNoteSuggest(inputEl, scope, onSelect);
+        });
+        inputEl.addEventListener('keydown', function (e) {
+          if (!el.noteSuggestPopup || el.noteSuggestPopup.classList.contains('hidden') || activeSuggestInput !== inputEl) return;
+          if (e.key === 'Escape') {
+            hideNoteSuggest();
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeSuggestIdx = Math.min(activeSuggestItems.length - 1, activeSuggestIdx + 1);
+            updateSuggestActiveClass();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeSuggestIdx = Math.max(-1, activeSuggestIdx - 1);
+            updateSuggestActiveClass();
+          } else if (e.key === 'Enter' && activeSuggestIdx >= 0 && activeSuggestItems[activeSuggestIdx]) {
+            e.preventDefault();
+            var pickedVal = activeSuggestItems[activeSuggestIdx].text;
+            inputEl.value = pickedVal;
+            hideNoteSuggest();
+            if (typeof onSelect === 'function') onSelect(pickedVal);
+          }
+        });
+        inputEl.addEventListener('blur', function () {
+          if (suggestBlurTimer) clearTimeout(suggestBlurTimer);
+          suggestBlurTimer = setTimeout(function () {
+            if (activeSuggestInput === inputEl) hideNoteSuggest();
+          }, 160);
+        });
+      }
+
+      window.addEventListener('scroll', function () {
+        if (activeSuggestInput && el.noteSuggestPopup && !el.noteSuggestPopup.classList.contains('hidden')) {
+          positionNoteSuggest(activeSuggestInput);
+        }
+      }, true);
+      window.addEventListener('resize', function () {
+        if (activeSuggestInput && el.noteSuggestPopup && !el.noteSuggestPopup.classList.contains('hidden')) {
+          positionNoteSuggest(activeSuggestInput);
+        }
+      });
+
+      function renderMonthTargetNote() {
+        if (!el.inputMonthNote) return;
+        ensureNoteSettings();
+        var ym = el.filterMonth.value || todayISO().slice(0, 7);
+        var ymLabel = ym.indexOf('-') !== -1 ? (ym.slice(5, 7) + '.' + ym.slice(0, 4)) : ym;
+        if (el.monthTargetLabel) el.monthTargetLabel.textContent = ymLabel;
+        var val = settings.monthlyNotes[ym] || '';
+        if (document.activeElement !== el.inputMonthNote) {
+          el.inputMonthNote.value = val;
+        }
+        if (el.monthNoteSavedHint) {
+          el.monthNoteSavedHint.textContent = val ? ('Saved for ' + ymLabel) : 'Auto-fetch enabled';
+        }
+        if (el.btnClearMonthNote) {
+          el.btnClearMonthNote.disabled = !val;
+          el.btnClearMonthNote.style.opacity = val ? '1' : '0.45';
+        }
       }
 
       function isNonWorkingStatus(st) {
@@ -2411,6 +2879,7 @@
         });
 
         var totalMins = 0;
+        var totalOtMins = 0;
         var completedCount = 0;
         var presentCount = 0;
         var leaveCount = 0;
@@ -2423,28 +2892,48 @@
             halfCount++;
             if (r.inTime && r.outTime) {
               completedCount++;
-              totalMins += calcMinutes(r.inTime, r.outTime);
+              var hm = calcMinutes(r.inTime, r.outTime);
+              totalMins += hm;
+              totalOtMins += calcOvertimeMins(hm);
             }
           } else if (r.status === 'present' && r.inTime) {
             presentCount++;
             if (r.outTime) {
               completedCount++;
-              totalMins += calcMinutes(r.inTime, r.outTime);
+              var pm = calcMinutes(r.inTime, r.outTime);
+              totalMins += pm;
+              totalOtMins += calcOvertimeMins(pm);
             }
           }
         });
 
+        var otHours = totalOtMins / 60;
+        var otPresent = otHours / OT_PRESENT_DIVISOR_HOURS;
+        var otHoursStr = formatDecimalTrim(otHours, 2);
+        var otPresentStr = formatDecimalTrim(otPresent, 3);
+
         el.statPresent.textContent = String(presentCount);
+        if (el.statPresentSub) {
+          el.statPresentSub.textContent = otPresent > 0
+            ? ('8:30h=1 • +' + otPresentStr + ' OT = ' + formatDecimalTrim(presentCount + otPresent, 3))
+            : '8:30h = 1 Present';
+        }
         el.statLeaves.textContent = String(leaveCount);
         el.statHalf.textContent = String(halfCount);
         el.statCompleted.textContent = String(completedCount);
-        el.statHours.textContent = formatDuration(totalMins) === '--' ? '0h 0m' : formatDuration(totalMins);
+        el.statHours.textContent = formatDurationZero(totalOtMins);
+        if (el.statOtPresent) {
+          el.statOtPresent.textContent = otHoursStr + 'h ÷ 8 = ' + otPresentStr + ' Present';
+        }
+        if (el.statTotalSub) {
+          el.statTotalSub.textContent = 'Total: ' + formatDurationZero(totalMins);
+        }
         var avgMins = completedCount > 0 ? Math.round(totalMins / completedCount) : 0;
         el.statAvg.textContent = avgMins > 0 ? formatDuration(avgMins) : '0h 0m';
 
         el.historyTbody.innerHTML = '';
         if (!filtered.length) {
-          el.historyTbody.innerHTML = '<tr><td colspan="7" style="padding:24px 0;text-align:center;color:#94a3b8;">No attendance records for this month.</td></tr>';
+          el.historyTbody.innerHTML = '<tr><td colspan="8" style="padding:24px 0;text-align:center;color:#94a3b8;">No attendance records for this month.</td></tr>';
           return;
         }
 
@@ -2526,6 +3015,10 @@
           tdDur.style.fontWeight = '700';
           tdDur.style.whiteSpace = 'nowrap';
 
+          var tdOt = document.createElement('td');
+          tdOt.className = 'tabular-nums';
+          tdOt.style.whiteSpace = 'nowrap';
+
           if (isNonWorkingStatus(rec.status)) {
             var pillClass = rec.status === 'leave' ? 'pill-leave' : (rec.status === 'week_off' ? 'pill-off' : 'pill-holiday');
             var pillText = statusDisplayLabel(rec.status);
@@ -2533,6 +3026,8 @@
             tdOut.innerHTML = '<span class="status-pill ' + pillClass + '">' + pillText + '</span>';
             tdDur.textContent = '0h 0m';
             tdDur.style.color = '#94a3b8';
+            tdOt.textContent = '0h 0m';
+            tdOt.style.color = '#94a3b8';
           } else {
             var inWrap = document.createElement('div');
             inWrap.className = 'time-cell-wrap';
@@ -2630,7 +3125,25 @@
             }
             tdOut.appendChild(outWrap);
 
-            tdDur.textContent = (rec.inTime && rec.outTime) ? formatDuration(calcMinutes(rec.inTime, rec.outTime)) : '—';
+            if (rec.inTime && rec.outTime) {
+              var rowMins = calcMinutes(rec.inTime, rec.outTime);
+              var rowOtMins = calcOvertimeMins(rowMins);
+              tdDur.textContent = formatDuration(rowMins);
+              if (rowOtMins > 0) {
+                var otPill = document.createElement('span');
+                otPill.className = 'ot-pill tabular-nums';
+                otPill.textContent = '+' + formatDuration(rowOtMins);
+                otPill.title = 'Overtime after 8h 30m shift';
+                tdOt.appendChild(otPill);
+              } else {
+                tdOt.textContent = '0h 0m';
+                tdOt.style.color = '#94a3b8';
+              }
+            } else {
+              tdDur.textContent = '—';
+              tdOt.textContent = '—';
+              tdOt.style.color = '#94a3b8';
+            }
           }
 
           // Photo + Note
@@ -2656,6 +3169,21 @@
             markLastEdited(rec.date);
             highlightLastEditedRowInPlace(rec.date);
             saveRecords();
+          });
+          noteIn.addEventListener('blur', function () {
+            if (rec.note && rec.note.trim()) {
+              rememberSavedNote(rec.note.trim(), 'row');
+              saveSettings();
+            }
+          });
+          attachNoteAutoFetch(noteIn, 'row', function (picked) {
+            rec.note = picked;
+            rememberSavedNote(picked, 'row');
+            markLastEdited(rec.date);
+            highlightLastEditedRowInPlace(rec.date);
+            saveSettings();
+            saveRecords();
+            showToast('Note applied');
           });
           metaWrap.appendChild(noteIn);
           tdMeta.appendChild(metaWrap);
@@ -2687,6 +3215,7 @@
           tr.appendChild(tdIn);
           tr.appendChild(tdOut);
           tr.appendChild(tdDur);
+          tr.appendChild(tdOt);
           tr.appendChild(tdMeta);
           tr.appendChild(tdAct);
           el.historyTbody.appendChild(tr);
@@ -2695,6 +3224,7 @@
 
       function renderAll() {
         renderTodayCard();
+        renderMonthTargetNote();
         renderHistory();
         updateStorageMeter();
         updateLastEditedButton();
@@ -3159,11 +3689,12 @@
           if (r.date && r.date.indexOf(ym) === 0) mapByDate[r.date] = r;
         });
 
-        var rows = [['Date', 'Day', 'Check-In Time', 'Check-Out Time', 'Total Hours', 'Status', 'Note']];
+        var rows = [['Date', 'Day', 'Check-In Time', 'Check-Out Time', 'Total Hours', 'Overtime (>8:30)', 'Status', 'Note']];
         var presentDays = 0;
         var leaveDays = 0;
         var halfDays = 0;
         var totalMins = 0;
+        var totalOtMins = 0;
 
         for (var d = 1; d <= daysInMonth; d++) {
           var iso = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
@@ -3173,48 +3704,57 @@
 
           if (rec && rec.status === 'leave') {
             leaveDays++;
-            rows.push([formatDisplayDate(iso), dayName, 'LEAVE', 'LEAVE', '0h 0m', 'Leave', rec.note || '']);
+            rows.push([formatDisplayDate(iso), dayName, 'LEAVE', 'LEAVE', '0h 0m', '0h 0m', 'Leave', rec.note || '']);
           } else if (rec && rec.status === 'week_off') {
-            rows.push([formatDisplayDate(iso), dayName, 'WEEK OFF', 'WEEK OFF', '0h 0m', 'Week Off', rec.note || '']);
+            rows.push([formatDisplayDate(iso), dayName, 'WEEK OFF', 'WEEK OFF', '0h 0m', '0h 0m', 'Week Off', rec.note || '']);
           } else if (rec && rec.status === 'holiday') {
-            rows.push([formatDisplayDate(iso), dayName, 'HOLIDAY', 'HOLIDAY', '0h 0m', 'Holiday', rec.note || '']);
+            rows.push([formatDisplayDate(iso), dayName, 'HOLIDAY', 'HOLIDAY', '0h 0m', '0h 0m', 'Holiday', rec.note || '']);
           } else if (rec && rec.status === 'half_day') {
             halfDays++;
             var hMins = calcMinutes(rec.inTime, rec.outTime);
+            var hOtMins = calcOvertimeMins(hMins);
             totalMins += hMins;
+            totalOtMins += hOtMins;
             rows.push([
               formatDisplayDate(iso), dayName,
               rec.inTime ? formatTime12(rec.inTime) : 'HALF DAY',
               rec.outTime ? formatTime12(rec.outTime) : '',
               rec.outTime ? formatDuration(hMins) : 'Half Day',
+              rec.outTime ? formatDurationZero(hOtMins) : '',
               'Half Day',
               rec.note || ''
             ]);
           } else if (rec && rec.inTime) {
             presentDays++;
             var mins = calcMinutes(rec.inTime, rec.outTime);
+            var otMins = calcOvertimeMins(mins);
             totalMins += mins;
+            totalOtMins += otMins;
             rows.push([
               formatDisplayDate(iso), dayName,
               formatTime12(rec.inTime),
               rec.outTime ? formatTime12(rec.outTime) : '',
               rec.outTime ? formatDuration(mins) : 'Active',
+              rec.outTime ? formatDurationZero(otMins) : '',
               'Present',
               rec.note || ''
             ]);
           } else {
             rows.push([
-              formatDisplayDate(iso), dayName, '', '', '',
+              formatDisplayDate(iso), dayName, '', '', '', '',
               dayName === 'Sun' ? 'Sunday' : 'Absent / Off',
               rec ? (rec.note || '') : ''
             ]);
           }
         }
 
+        var mOtHours = totalOtMins / 60;
+        var mOtPresent = mOtHours / OT_PRESENT_DIVISOR_HOURS;
+        var monthNote = (settings && settings.monthlyNotes && settings.monthlyNotes[ym]) ? settings.monthlyNotes[ym] : '';
         rows.push([]);
-        rows.push(['SUMMARY', 'Present:', presentDays, 'Leaves:', leaveDays, 'Half Days:', halfDays]);
-        rows.push(['TOTAL HOURS', '', '', '', formatDuration(totalMins) === '--' ? '0h 0m' : formatDuration(totalMins), '', '']);
-        return { rows: rows, presentDays: presentDays, leaveDays: leaveDays, halfDays: halfDays, totalMins: totalMins };
+        rows.push(['SUMMARY (8:30h=1P)', 'Present:', presentDays, 'Leaves:', leaveDays, 'Half Days:', halfDays, 'OT Eq (÷8): ' + formatDecimalTrim(mOtPresent, 3)]);
+        rows.push(['TOTAL / OVERTIME', '', '', '', formatDurationZero(totalMins), formatDurationZero(totalOtMins), formatDecimalTrim(mOtHours, 2) + 'h / 8 = ' + formatDecimalTrim(mOtPresent, 3) + ' P', monthNote]);
+        return { rows: rows, presentDays: presentDays, leaveDays: leaveDays, halfDays: halfDays, totalMins: totalMins, totalOtMins: totalOtMins };
       }
 
       // Event Listeners
@@ -3273,12 +3813,76 @@
       el.btnSaveNote.addEventListener('click', function () {
         var rec = ensureTodayRecord();
         rec.note = el.inputNote.value.trim();
+        if (rec.note) rememberSavedNote(rec.note, 'row');
+        saveSettings();
         markLastEdited(rec.date);
         saveRecords();
         renderAll();
         scrollToLastEditedDate(false);
         showToast('Note saved');
       });
+
+      attachNoteAutoFetch(el.inputNote, 'row', function (picked) {
+        var rec = ensureTodayRecord();
+        rec.note = picked;
+        rememberSavedNote(picked, 'row');
+        saveSettings();
+        markLastEdited(rec.date);
+        saveRecords();
+        renderAll();
+        showToast('Today note applied');
+      });
+
+      var monthNoteSaveTimer = null;
+      function saveActiveMonthTargetNote(showMsg) {
+        if (!el.inputMonthNote) return;
+        ensureNoteSettings();
+        var ym = el.filterMonth.value || todayISO().slice(0, 7);
+        var val = el.inputMonthNote.value.trim();
+        if (val) {
+          settings.monthlyNotes[ym] = val;
+          rememberSavedNote(val, 'monthly');
+        } else {
+          delete settings.monthlyNotes[ym];
+        }
+        saveSettings();
+        saveRecords();
+        renderMonthTargetNote();
+        if (showMsg) showToast(val ? ('Month Target / Note saved for ' + ym.slice(5, 7) + '.' + ym.slice(0, 4)) : 'Month note cleared');
+      }
+
+      if (el.inputMonthNote) {
+        el.inputMonthNote.addEventListener('input', function () {
+          if (monthNoteSaveTimer) clearTimeout(monthNoteSaveTimer);
+          monthNoteSaveTimer = setTimeout(function () {
+            ensureNoteSettings();
+            var ym = el.filterMonth.value || todayISO().slice(0, 7);
+            var val = el.inputMonthNote.value.trim();
+            if (val) settings.monthlyNotes[ym] = val;
+            else delete settings.monthlyNotes[ym];
+            saveSettings();
+            if (el.monthNoteSavedHint) el.monthNoteSavedHint.textContent = val ? ('Auto-saved for ' + ym.slice(5, 7) + '.' + ym.slice(0, 4)) : 'Auto-fetch enabled';
+            if (el.btnClearMonthNote) {
+              el.btnClearMonthNote.disabled = !val;
+              el.btnClearMonthNote.style.opacity = val ? '1' : '0.45';
+            }
+          }, 350);
+        });
+        attachNoteAutoFetch(el.inputMonthNote, 'monthly', function () {
+          saveActiveMonthTargetNote(true);
+        });
+      }
+      if (el.btnSaveMonthNote) {
+        el.btnSaveMonthNote.addEventListener('click', function () {
+          saveActiveMonthTargetNote(true);
+        });
+      }
+      if (el.btnClearMonthNote) {
+        el.btnClearMonthNote.addEventListener('click', function () {
+          if (el.inputMonthNote) el.inputMonthNote.value = '';
+          saveActiveMonthTargetNote(true);
+        });
+      }
 
       el.btnOpenCam.addEventListener('click', openCamera);
       el.btnCloseCam.addEventListener('click', function () {
@@ -3300,7 +3904,7 @@
         el.cameraPanel.classList.add('hidden');
       });
 
-      el.filterMonth.addEventListener('change', function () { renderHistory(); if (typeof updateMonthNavLabel === 'function') updateMonthNavLabel(); });
+      el.filterMonth.addEventListener('change', function () { renderHistory(); renderMonthTargetNote(); if (typeof updateMonthNavLabel === 'function') updateMonthNavLabel(); });
 
       el.btnJumpLastEdited.addEventListener('click', function () {
         scrollToLastEditedDate(false);
@@ -3428,7 +4032,7 @@
         var ym = el.filterMonth.value || todayISO().slice(0, 7);
         var data = buildMonthSheetRows(ym);
         exportXlsxWorkbook(
-          [{ name: ym, rows: data.rows, widths: [13, 8, 15, 15, 13, 14, 24] }],
+          [{ name: ym, rows: data.rows, widths: [13, 8, 15, 15, 13, 16, 14, 24] }],
           'Attendance_' + ym + '.xlsx'
         );
         showToast('Month Excel (.xlsx) downloaded');
@@ -3437,11 +4041,12 @@
       el.btnExportYearXlsx.addEventListener('click', function () {
         var ym = el.filterMonth.value || todayISO().slice(0, 7);
         var year = ym.split('-')[0];
-        var summaryRows = [['Month', 'Present Days', 'Leaves', 'Half Days', 'Total Hours']];
+        var summaryRows = [['Month', 'Present Days', 'Leaves', 'Half Days', 'Total Hours', 'Overtime Hours', 'OT Present (÷8)']];
         var yearPresent = 0;
         var yearLeaves = 0;
         var yearHalf = 0;
         var yearMins = 0;
+        var yearOtMins = 0;
         var monthSheets = [];
 
         for (var m = 1; m <= 12; m++) {
@@ -3451,24 +4056,36 @@
           yearLeaves += mData.leaveDays;
           yearHalf += mData.halfDays;
           yearMins += mData.totalMins;
+          yearOtMins += (mData.totalOtMins || 0);
+          var mOtP = ((mData.totalOtMins || 0) / 60) / OT_PRESENT_DIVISOR_HOURS;
           summaryRows.push([
             MONTH_SHORT[m - 1] + ' ' + year,
             mData.presentDays,
             mData.leaveDays,
             mData.halfDays,
-            formatDuration(mData.totalMins) === '--' ? '0h 0m' : formatDuration(mData.totalMins)
+            formatDurationZero(mData.totalMins),
+            formatDurationZero(mData.totalOtMins || 0),
+            Number(mOtP.toFixed(3))
           ]);
           monthSheets.push({
             name: MONTH_SHORT[m - 1] + '_' + year,
             rows: mData.rows,
-            widths: [13, 8, 15, 15, 13, 14, 24]
+            widths: [13, 8, 15, 15, 13, 16, 14, 24]
           });
         }
 
         summaryRows.push([]);
-        summaryRows.push(['TOTAL YEAR ' + year, yearPresent, yearLeaves, yearHalf, formatDuration(yearMins) === '--' ? '0h 0m' : formatDuration(yearMins)]);
+        summaryRows.push([
+          'TOTAL YEAR ' + year,
+          yearPresent,
+          yearLeaves,
+          yearHalf,
+          formatDurationZero(yearMins),
+          formatDurationZero(yearOtMins),
+          Number(((yearOtMins / 60) / OT_PRESENT_DIVISOR_HOURS).toFixed(3))
+        ]);
 
-        var allSheets = [{ name: 'Year_' + year + '_Summary', rows: summaryRows, widths: [18, 14, 10, 11, 15] }].concat(monthSheets);
+        var allSheets = [{ name: 'Year_' + year + '_Summary', rows: summaryRows, widths: [18, 14, 10, 11, 15, 15, 15] }].concat(monthSheets);
         exportXlsxWorkbook(allSheets, 'Attendance_Year_' + year + '.xlsx');
         showToast('Full Year Excel (.xlsx) downloaded');
       });
@@ -3749,14 +4366,16 @@
         var sorted = records.slice().sort(function (a, b) {
           return (b.date || '').localeCompare(a.date || '');
         });
-        var rows = [['Date', 'Status', 'In Time', 'Out Time', 'Hours', 'Note', 'Action']];
+        var rows = [['Date', 'Status', 'In Time', 'Out Time', 'Hours', 'Overtime (>8:30)', 'Note', 'Action']];
         sorted.forEach(function (r) {
           var st = r.status || 'present';
           var stLbl = statusDisplayLabel(st);
           var inDisp = isNonWorkingStatus(st) ? stLbl : (r.inTime ? formatTime12(r.inTime) : '--:--');
           var outDisp = isNonWorkingStatus(st) ? stLbl : (r.outTime ? formatTime12(r.outTime) : '--:--');
-          var hrs = isNonWorkingStatus(st) ? '0h 0m' : (r.outTime ? formatDuration(calcMinutes(r.inTime, r.outTime)) : (r.inTime ? 'Active' : '—'));
-          rows.push([formatDisplayDate(r.date), stLbl, inDisp, outDisp, hrs, r.note || '', (r.inTime && !r.outTime) ? 'Active' : 'Saved']);
+          var m = isNonWorkingStatus(st) ? 0 : (r.outTime ? calcMinutes(r.inTime, r.outTime) : 0);
+          var hrs = isNonWorkingStatus(st) ? '0h 0m' : (r.outTime ? formatDuration(m) : (r.inTime ? 'Active' : '—'));
+          var ot = isNonWorkingStatus(st) ? '0h 0m' : (r.outTime ? formatDurationZero(calcOvertimeMins(m)) : '—');
+          rows.push([formatDisplayDate(r.date), stLbl, inDisp, outDisp, hrs, ot, r.note || '', (r.inTime && !r.outTime) ? 'Active' : 'Saved']);
         });
         return rows;
       }
@@ -3808,7 +4427,7 @@
             folderId: settings.excelFolderId || '',
             fileName: 'Attendance master file',
             fileLocation: settings.defaultLocation || '',
-            headers: ['Date', 'Status', 'In Time', 'Out Time', 'Hours', 'Note', 'Action'],
+            headers: ['Date', 'Status', 'In Time', 'Out Time', 'Hours', 'Overtime (>8:30)', 'Note', 'Action'],
             rows: rows,
             syncedAt: new Date().toISOString()
           })
@@ -3868,7 +4487,7 @@
       var btnExDl = document.getElementById('btn-modal-excel-dl');
       if (btnExDl) btnExDl.addEventListener('click', function () {
         exportXlsxWorkbook(
-          [{ name: 'Attendance_Master', rows: getMasterExcelRows(), widths: [14, 13, 13, 13, 12, 26, 12] }],
+          [{ name: 'Attendance_Master', rows: getMasterExcelRows(), widths: [14, 13, 13, 13, 12, 16, 26, 12] }],
           'Attendance_Master_File.xlsx'
         );
         showToast('Attendance_Master_File.xlsx downloaded ✓');
@@ -4152,6 +4771,7 @@
         if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return;
         el.filterMonth.value = ym;
         renderHistory();
+        renderMonthTargetNote();
         updateMonthNavLabel();
         if (showMsg) showToast('Opened ' + formatMonthDot(ym));
       }
